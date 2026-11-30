@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | HenAuto — For Better Process Control</title>
+  <meta name="description" content="Products and open-source projects by HenAuto — Agent for Automatic Control System.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F172A"/>
+          <path d="M18 18V46M18 32H34M34 18V46" stroke="#FFFFFF" stroke-width="4" stroke-linecap="square"/>
+          <path d="M39 32C39 25.5 43.8 21 50 21" stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="34" cy="32" r="3.5" fill="#38BDF8"/>
+          <circle cx="50" cy="21" r="2.8" fill="#FFFFFF"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Hen<span>Auto</span></span>
+          <span class="brand-sub">For Better Process Control</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
+        <a class="nav-link" href="index.html" data-i18n="nav.home">主页</a>
+        <a class="nav-link active" href="projects.html" data-i18n="nav.projects">产品与项目</a>
+        <a class="nav-link" href="index.html#contact" data-i18n="nav.contact">联系我们</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="lang-toggle" id="langToggle">EN / 中文</button>
+        <a class="btn btn-secondary btn-sm" href="https://github.com/HenAuto" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 24px;">
+          <div class="section-kicker" data-i18n="projects.kicker">HENAUTO // PROJECTS & PRODUCTS</div>
+          <h1 class="section-title" style="font-size: clamp(1.9rem, 3.6vw, 2.8rem);" data-i18n="projects.title">产品与项目矩阵</h1>
+          <p class="section-subtitle" data-i18n="projects.subtitle">
+            以下展示 HenAuto 围绕「Agent for Automatic Control System」愿景规划的核心产品与开源模块，持续迭代中。
+          </p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-pills">
+            <button type="button" class="filter-pill active" data-filter-cat="all" data-i18n="projects.filter.all">全部模块</button>
+            <button type="button" class="filter-pill" data-filter-cat="control" data-i18n="projects.filter.control">控制内核</button>
+            <button type="button" class="filter-pill" data-filter-cat="simulation" data-i18n="projects.filter.simulation">仿真基准</button>
+            <button type="button" class="filter-pill" data-filter-cat="edge" data-i18n="projects.filter.edge">边缘与协议</button>
+          </div>
+          <div class="search-input-wrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input type="search" id="projectSearch" class="search-input" data-i18n-placeholder="projects.search.placeholder" placeholder="搜索项目名称或技术标签...">
+          </div>
+        </div>
+
+        <div class="grid-2" id="projectsGrid"></div>
+
+        <div class="ext-banner">
+          <div>
+            <h3 style="font-size:1rem; margin-bottom:4px;" data-i18n="projects.ext.title">持续扩充产品目录</h3>
+            <p style="font-size:0.88rem; color:var(--ink-secondary);" data-i18n="projects.ext.desc">
+              后续发布新产品或开源仓库时，只需在 assets/js/projects-data.js 中追加一条配置即可自动更新本页。
+            </p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="mailto:zhjin73@gmail.com">zhjin73@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">✕</button>
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+        <span class="card-index" id="modalCode">HA-01</span>
+        <span class="tag cyan" id="modalStatus">开发中</span>
+      </div>
+      <h2 class="card-title" id="modalTitle" style="font-size:1.4rem; margin-bottom:6px;"></h2>
+      <p class="mono" id="modalTagline" style="font-size:0.85rem; color:var(--accent); margin-bottom:14px;"></p>
+      <p class="card-body" id="modalSummary" style="margin-bottom:16px;"></p>
+      <div class="hud-label" data-i18n="modal.highlights" style="margin-bottom:6px;">核心能力与设计要点</div>
+      <ul class="modal-list" id="modalHighlights"></ul>
+      <div class="tag-row" id="modalTags" style="margin-bottom:20px;"></div>
+      <div class="contact-actions">
+        <a class="btn btn-primary btn-sm" id="modalRepoLink" href="https://github.com/HenAuto" target="_blank" rel="noopener noreferrer" data-i18n="modal.repo">访问 GitHub</a>
+        <a class="btn btn-secondary btn-sm" id="modalMailLink" href="mailto:zhjin73@gmail.com" data-i18n="modal.inquire">邮件咨询此项目</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--ink-primary);" data-i18n="footer.tagline">HenAuto — For Better Process Control</strong>
+        <span class="mono" style="margin-left:10px; font-size:0.78rem;">© 2026 HenAuto</span>
+      </div>
+      <div class="footer-links mono" style="font-size:0.8rem;">
+        <a href="index.html" data-i18n="nav.home">主页</a>
+        <a href="projects.html" data-i18n="nav.projects">产品与项目</a>
+        <a href="mailto:zhjin73@gmail.com">zhjin73@gmail.com</a>
+        <a href="https://github.com/HenAuto" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/projects-data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
