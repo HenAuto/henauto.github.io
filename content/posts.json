@@ -1,0 +1,70 @@
+[
+  {
+    "slug": "welcome-hentalk",
+    "file": "content/posts/2026-11-30-welcome-hentalk.md",
+    "title": "欢迎来到 hentalk：像素科技风博客与维护完全指南",
+    "date": "2026-11-30",
+    "category": "技术博客",
+    "tags": [
+      "GitHub Pages",
+      "Markdown",
+      "自动化",
+      "建站指南"
+    ],
+    "summary": "介绍 hentalk 个人空间的模块化工程目录结构、Markdown 图文直发规范，以及如何利用 GitHub Actions 自动更新文章索引。",
+    "cover": "assets/images/pixel-banner.svg",
+    "readTime": "3 min",
+    "pinned": true
+  },
+  {
+    "slug": "pid-control-notes",
+    "file": "content/posts/2026-11-30-pid-control-notes.md",
+    "title": "控制工程笔记：从物理直觉重新理解 PID 闭环控制",
+    "date": "2026-11-29",
+    "category": "控制工程",
+    "tags": [
+      "PID",
+      "传递函数",
+      "Python-Control",
+      "闭环系统"
+    ],
+    "summary": "结合像素风控制框图、连续域传递函数表达式与 Python 仿真脚本，拆解比例、积分、微分三项对系统响应的本质影响。",
+    "cover": "assets/images/pid-loop.svg",
+    "readTime": "4 min",
+    "pinned": false
+  },
+  {
+    "slug": "ai-tools-workflow",
+    "file": "content/posts/2026-11-30-ai-tools-workflow.md",
+    "title": "AI 工具实战：科研、控制仿真与备课的高效组合流",
+    "date": "2026-11-28",
+    "category": "AI工具",
+    "tags": [
+      "AI工作流",
+      "效率工具",
+      "科研辅助",
+      "提示词工程"
+    ],
+    "summary": "梳理日常高频使用的 AI 工具分工矩阵：从文献精读、代码生成调试、原理图绘制到课堂案例设计。",
+    "cover": "",
+    "readTime": "3 min",
+    "pinned": false
+  },
+  {
+    "slug": "teaching-notes",
+    "file": "content/posts/2026-11-30-teaching-notes.md",
+    "title": "授课心得：如何把抽象的控制理论和工程直觉讲活",
+    "date": "2026-11-27",
+    "category": "授课心得",
+    "tags": [
+      "教学设计",
+      "控制理论",
+      "课堂互动",
+      "课件打磨"
+    ],
+    "summary": "总结工科专业课讲授中的三条实战原则：先见现象再推公式、一页 PPT 只讲一个核心矛盾、用可交互仿真替代静态板书。",
+    "cover": "",
+    "readTime": "3 min",
+    "pinned": false
+  }
+]

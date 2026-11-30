@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>hentalk // 像素科技博客与资源空间</title>
+  <meta name="description" content="hentalk — 聚焦 AI 工具、控制工程、技术博客与授课心得的像素风个人知识与资源空间。" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <canvas id="bg-pixel-canvas" aria-hidden="true"></canvas>
+  <canvas id="cursor-fx-canvas" aria-hidden="true"></canvas>
+
+  <header class="px-header">
+    <div class="px-container header-inner">
+      <a href="#/" class="brand" id="brand-home">
+        <span class="brand-blocks" aria-hidden="true">
+          <i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i>
+        </span>
+        <span class="brand-name">HENTALK</span>
+        <span class="brand-badge">LIVE</span>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-btn active" data-view="blog">博客文章</button>
+        <button class="nav-btn" data-view="resources">资源导航</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input type="search" id="global-search" placeholder="搜索文章、标签、工具..." autocomplete="off" />
+        </div>
+        <button id="fx-toggle" class="px-btn px-btn-sm px-btn-yellow" title="切换鼠标像素特效">FX: ON</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="px-container main-wrap">
+    <section id="view-blog" class="view-section active">
+      <div class="hero-strip">
+        <div class="hero-left">
+          <div class="hero-kicker">PIXEL TECH SPACE // HENTALK</div>
+          <h1 class="hero-title">探索 <span class="hl-orange">AI 工具</span>、<span class="hl-blue">控制工程</span> 与 <span class="hl-pink">技术授课</span></h1>
+          <p class="hero-sub">专注硬核技术博客、可复现方法论与精选工具资源库。支持 Markdown 图文直发与点击灯箱放大。</p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-tile tile-blue">
+            <span class="stat-num" id="stat-posts">0</span>
+            <span class="stat-label">POSTS</span>
+          </div>
+          <div class="stat-tile tile-orange">
+            <span class="stat-num" id="stat-resources">0</span>
+            <span class="stat-label">TOOLS</span>
+          </div>
+          <div class="stat-tile tile-green">
+            <span class="stat-num" id="stat-categories">4</span>
+            <span class="stat-label">TOPICS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="blog-filters" role="tablist">
+        <button class="filter-pill active" data-cat="all">全部内容</button>
+        <button class="filter-pill cat-ai" data-cat="AI工具">AI工具</button>
+        <button class="filter-pill cat-control" data-cat="控制工程">控制工程</button>
+        <button class="filter-pill cat-tech" data-cat="技术博客">技术博客</button>
+        <button class="filter-pill cat-teach" data-cat="授课心得">授课心得</button>
+      </div>
+
+      <div id="posts-grid" class="posts-grid">
+        <div class="loading-box">正在加载博客内容...</div>
+      </div>
+    </section>
+
+    <section id="view-post" class="view-section">
+      <div class="reader-topbar">
+        <button id="back-to-blog" class="px-btn px-btn-sm">← 返回文章列表</button>
+        <button id="copy-post-link" class="px-btn px-btn-sm px-btn-cyan">复制文章链接</button>
+      </div>
+      <div class="reader-layout">
+        <article class="reader-card">
+          <header class="article-header" id="article-meta"></header>
+          <div class="markdown-body" id="article-content"></div>
+        </article>
+        <aside class="reader-toc">
+          <div class="toc-title">目录导航 // TOC</div>
+          <ul id="toc-list" class="toc-list"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="view-resources" class="view-section">
+      <div class="section-banner banner-cyan">
+        <div>
+          <div class="hero-kicker">CURATED TOOLBOX</div>
+          <h2 class="section-title">AI 工具 &amp; 控制工程与授课资源库</h2>
+          <p class="hero-sub">精选高频 AI 工具、控制仿真框架、教学白板神器与仓库管理入口。</p>
+        </div>
+      </div>
+      <div class="filter-bar" id="resource-filters">
+        <button class="filter-pill active" data-rcat="all">全部资源</button>
+        <button class="filter-pill cat-ai" data-rcat="AI工具">AI工具</button>
+        <button class="filter-pill cat-control" data-rcat="控制工程">控制工程</button>
+        <button class="filter-pill cat-teach" data-rcat="授课资源">授课资源</button>
+        <button class="filter-pill cat-dev" data-rcat="开发效率">开发效率</button>
+      </div>
+      <div id="resources-grid" class="resources-grid"></div>
+    </section>
+  </main>
+
+  <footer class="px-footer">
+    <div class="px-container footer-inner">
+      <div class="footer-brand">
+        <span class="pixel-dot"></span>
+        <span>HENTALK</span> · 像素风技术博客与资源空间
+      </div>
+      <div class="footer-meta">Powered by GitHub Pages · Auto-Index Workflow</div>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button id="lightbox-close" class="lightbox-close" aria-label="关闭">✕</button>
+    <img id="lightbox-img" src="" alt="" />
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/cursor-fx.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 300" width="920" height="300">
+  <defs>
+    <pattern id="cgrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+    </marker>
+  </defs>
+  <rect width="920" height="300" fill="#ffffff"/>
+  <rect width="920" height="300" fill="url(#cgrid)"/>
+  <text x="28" y="36" font-family="monospace" font-size="16" font-weight="700" fill="#2563eb">FIG 01 // PID CLOSED-LOOP FEEDBACK ARCHITECTURE</text>
+
+  <text x="36" y="124" font-family="monospace" font-size="18" font-weight="700" fill="#0f172a">r(t)</text>
+  <text x="24" y="144" font-family="sans-serif" font-size="12" fill="#475569">参考输入</text>
+  <line x1="82" y1="120" x2="152" y2="120" stroke="#0f172a" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="160" y="96" width="48" height="48" fill="#fef08a" stroke="#0f172a" stroke-width="3"/>
+  <text x="184" y="127" text-anchor="middle" font-family="monospace" font-size="24" font-weight="900" fill="#0f172a">Σ</text>
+  <text x="144" y="106" font-family="monospace" font-size="16" font-weight="700" fill="#10b981">+</text>
+  <text x="196" y="162" font-family="monospace" font-size="18" font-weight="700" fill="#ec4899">−</text>
+
+  <line x1="208" y1="120" x2="292" y2="120" stroke="#0f172a" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="250" y="108" text-anchor="middle" font-family="monospace" font-size="16" font-weight="700" fill="#f97316">e(t)</text>
+
+  <rect x="306" y="82" width="210" height="84" fill="#0f172a"/>
+  <rect x="300" y="76" width="210" height="84" fill="#dbeafe" stroke="#0f172a" stroke-width="3"/>
+  <text x="405" y="108" text-anchor="middle" font-family="monospace" font-size="17" font-weight="900" fill="#1d4ed8">PID CONTROLLER</text>
+  <text x="405" y="136" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#0f172a">Kp + Ki/s + Kd·s</text>
+
+  <line x1="510" y1="120" x2="584" y2="120" stroke="#0f172a" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="548" y="108" text-anchor="middle" font-family="monospace" font-size="16" font-weight="700" fill="#06b6d4">u(t)</text>
+
+  <rect x="598" y="82" width="176" height="84" fill="#0f172a"/>
+  <rect x="592" y="76" width="176" height="84" fill="#ffedd5" stroke="#0f172a" stroke-width="3"/>
+  <text x="680" y="108" text-anchor="middle" font-family="monospace" font-size="17" font-weight="900" fill="#c2410c">PLANT G(s)</text>
+  <text x="680" y="136" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#0f172a">被控对象动力学</text>
+
+  <line x1="768" y1="120" x2="862" y2="120" stroke="#0f172a" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="874" y="124" font-family="monospace" font-size="18" font-weight="700" fill="#0f172a">y(t)</text>
+  <text x="866" y="144" font-family="sans-serif" font-size="12" fill="#475569">系统输出</text>
+
+  <circle cx="816" cy="120" r="5" fill="#0f172a"/>
+  <polyline points="816,120 816,240 578,240" fill="none" stroke="#0f172a" stroke-width="3"/>
+  <rect x="442" y="218" width="136" height="44" fill="#fce7f3" stroke="#0f172a" stroke-width="3"/>
+  <text x="510" y="245" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#be185d">SENSOR H(s)</text>
+  <polyline points="442,240 184,240 184,152" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#arrow)"/>
+</svg>

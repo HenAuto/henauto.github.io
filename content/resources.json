@@ -1,0 +1,95 @@
+[
+  {
+    "id": "res-hf",
+    "name": "Hugging Face",
+    "category": "AI工具",
+    "desc": "开源 AI 模型、数据集与在线演示应用（Spaces）核心社区，适合快速调研与复现前沿模型。",
+    "tags": [
+      "开源模型",
+      "数据集",
+      "ML"
+    ],
+    "url": "https://huggingface.co/"
+  },
+  {
+    "id": "res-hf-spaces",
+    "name": "Hugging Face Spaces",
+    "category": "AI工具",
+    "desc": "免部署在线体验各类多模态、语音、视觉与 Agent 开源 Demo，教学课堂演示利器。",
+    "tags": [
+      "在线Demo",
+      "AI应用"
+    ],
+    "url": "https://huggingface.co/spaces"
+  },
+  {
+    "id": "res-python-control",
+    "name": "Python Control Systems Library",
+    "category": "控制工程",
+    "desc": "经典与现代控制理论 Python 仿真库，支持传递函数、状态空间、Bode 图、根轨迹与 LQR 设计。",
+    "tags": [
+      "Python",
+      "反馈控制",
+      "仿真"
+    ],
+    "url": "https://python-control.readthedocs.io/en/latest/"
+  },
+  {
+    "id": "res-ros2",
+    "name": "ROS 2 Official Documentation",
+    "category": "控制工程",
+    "desc": "机器人操作系统 ROS 2 官方文档（Jazzy / Humble），涵盖节点通信、控制框架与仿真教程。",
+    "tags": [
+      "ROS 2",
+      "机器人",
+      "控制"
+    ],
+    "url": "https://docs.ros.org/en/jazzy/index.html"
+  },
+  {
+    "id": "res-px4-ros2",
+    "name": "PX4 ROS 2 User Guide",
+    "category": "控制工程",
+    "desc": "无人机飞控 PX4 与 ROS 2 联合仿真及离板控制官方开发指南，适合具身与飞控实验。",
+    "tags": [
+      "无人机",
+      "PX4",
+      "ROS 2"
+    ],
+    "url": "https://docs.px4.io/main/en/ros2/user_guide"
+  },
+  {
+    "id": "res-excalidraw",
+    "name": "Excalidraw",
+    "category": "授课资源",
+    "desc": "极简手绘风在线协作白板，支持导出透明 PNG / SVG，画控制框图与课堂草图极其顺手。",
+    "tags": [
+      "架构图",
+      "板书白板",
+      "SVG"
+    ],
+    "url": "https://excalidraw.com/"
+  },
+  {
+    "id": "res-excalidraw-lib",
+    "name": "Excalidraw Libraries",
+    "category": "授课资源",
+    "desc": "社区共享图形组件库，一键导入坐标系、软件架构与工程图标，加速制作高颜值课件配图。",
+    "tags": [
+      "素材库",
+      "课件配图"
+    ],
+    "url": "https://libraries.excalidraw.com/"
+  },
+  {
+    "id": "res-github-repo",
+    "name": "hentalk 站点源码仓库",
+    "category": "开发效率",
+    "desc": "本站 GitHub 仓库入口：直接在线新增 Markdown 文章、上传配图或调整资源列表。",
+    "tags": [
+      "GitHub",
+      "仓库管理"
+    ],
+    "url": "https://github.com/zjin73/zjin73.github.io"
+  }
+]
