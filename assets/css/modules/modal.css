@@ -3,7 +3,7 @@
   position: fixed;
   inset: 0;
   z-index: 500;
-  background: rgba(5, 8, 12, 0.78);
+  background: rgba(32, 33, 36, 0.52);
   backdrop-filter: blur(6px);
   display: none;
   align-items: center;
@@ -147,7 +147,7 @@
 }
 
 .md-prose pre {
-  background: #070a0f;
+  background: #f8f9fa;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   padding: 12px 14px;
@@ -210,7 +210,7 @@
   width: 100%;
   height: 220px;
   object-fit: contain;
-  background: #090d13;
+  background: #ffffff;
 }
 
 .chart-caption {
@@ -228,7 +228,7 @@
   position: fixed;
   inset: 0;
   z-index: 700;
-  background: rgba(5, 8, 12, 0.92);
+  background: rgba(32, 33, 36, 0.86);
   display: none;
   align-items: center;
   justify-content: center;

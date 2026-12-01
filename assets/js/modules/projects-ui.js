@@ -264,6 +264,16 @@ export function closeProjectModal() {
 export function initProjectsUI(products) {
   allProducts = products || [];
 
+  // Populate auto-indexed asset telemetry counters if present (projects.html)
+  const statProd = document.getElementById('statProducts');
+  const statDocs = document.getElementById('statDocs');
+  const statGuides = document.getElementById('statGuides');
+  const statCharts = document.getElementById('statCharts');
+  if (statProd) statProd.textContent = String(allProducts.length);
+  if (statDocs) statDocs.textContent = String(allProducts.reduce((s, p) => s + ((p.assets && p.assets.docs && p.assets.docs.length) || 0), 0));
+  if (statGuides) statGuides.textContent = String(allProducts.reduce((s, p) => s + ((p.assets && p.assets.guides && p.assets.guides.length) || 0), 0));
+  if (statCharts) statCharts.textContent = String(allProducts.reduce((s, p) => s + ((p.assets && p.assets.charts && p.assets.charts.length) || 0), 0));
+
   document.querySelectorAll('.filter-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       activeCategory = btn.dataset.category || 'all';

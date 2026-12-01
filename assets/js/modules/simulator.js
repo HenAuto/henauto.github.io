@@ -107,7 +107,7 @@ export function initSimulator() {
     ctx.clearRect(0, 0, w, h);
 
     // Oscilloscope grid
-    ctx.strokeStyle = 'rgba(66, 133, 244, 0.12)';
+    ctx.strokeStyle = '#e8eaed';
     ctx.lineWidth = 1;
     const cols = 10;
     const rows = 5;
@@ -142,9 +142,9 @@ export function initSimulator() {
       ctx.restore();
     };
 
-    plotLine(history.sp, '#9aa0a6', 1.5, [6, 4]);
-    plotLine(history.mv, '#fbbc04', 1.4);
-    plotLine(history.pv, mode === 'agent' ? '#4285f4' : '#00bcd4', 2.4);
+    plotLine(history.sp, '#5f6368', 1.5, [6, 4]);
+    plotLine(history.mv, '#e37400', 1.5);
+    plotLine(history.pv, mode === 'agent' ? '#1a73e8' : '#00838f', 2.4);
   }
 
   document.querySelectorAll('.mode-btn').forEach((btn) => {
@@ -160,6 +160,15 @@ export function initSimulator() {
     disturbBtn.addEventListener('click', () => {
       disturbance = -0.34;
       showToast(t('toast.disturbance'));
+    });
+  }
+
+  const stepSpBtn = document.getElementById('stepSpBtn');
+  if (stepSpBtn) {
+    stepSpBtn.addEventListener('click', () => {
+      sp = sp > 0.65 ? 0.48 : 0.78;
+      peakPv = pv;
+      showToast(`${t('toast.spChanged')} (${sp.toFixed(2)})`);
     });
   }
 
