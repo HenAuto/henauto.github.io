@@ -1,0 +1,41 @@
+{
+  "id": "ha-05-new-product",
+  "code": "HA-05",
+  "order": 5,
+  "featured": false,
+  "category": "control",
+  "status": {
+    "zh": "规划中",
+    "en": "Planned"
+  },
+  "statusType": "planned",
+  "name": {
+    "zh": "新产品名称",
+    "en": "New Product Name"
+  },
+  "tagline": {
+    "zh": "一句话说明产品核心价值",
+    "en": "One-line value proposition for this product"
+  },
+  "summary": {
+    "zh": "在此填写 2-3 句产品简介，用于官网项目卡片展示。",
+    "en": "Write a 2-3 sentence summary displayed on the website project card."
+  },
+  "highlights": {
+    "zh": [
+      "核心亮点 1",
+      "核心亮点 2",
+      "核心亮点 3"
+    ],
+    "en": [
+      "Key highlight 1",
+      "Key highlight 2",
+      "Key highlight 3"
+    ]
+  },
+  "tags": [
+    "Process Control",
+    "Tag2"
+  ],
+  "repoUrl": "https://github.com/HenAuto"
+}

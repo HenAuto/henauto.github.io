@@ -1,0 +1,43 @@
+{
+  "id": "ha-03-plantsim-lab",
+  "code": "HA-03",
+  "order": 3,
+  "featured": true,
+  "category": "simulation",
+  "status": {
+    "zh": "路线图",
+    "en": "Roadmap"
+  },
+  "statusType": "roadmap",
+  "name": {
+    "zh": "PlantSim-Lab",
+    "en": "PlantSim-Lab"
+  },
+  "tagline": {
+    "zh": "过程控制算法基准测试与数字沙盒环境",
+    "en": "Standardized process control benchmark and digital sandbox"
+  },
+  "summary": {
+    "zh": "提供覆盖一阶惯性、大纯滞后、非线性反应釜（CSTR）及多变量耦合（MIMO）的标准测试场景，用于统一评估 PID、MPC 与智能体控制算法。",
+    "en": "Provides reproducible benchmark plants—FOPDT, nonlinear CSTR, and coupled MIMO loops—for fair evaluation of PID, MPC, and control agents."
+  },
+  "highlights": {
+    "zh": [
+      "可复现的扰动注入、测量噪声与执行器饱和建模",
+      "内置 IAE / ISE / 超调量 / 调节时间标准评测指标",
+      "支持导出高清对比图表直接归档至产品文档"
+    ],
+    "en": [
+      "Reproducible disturbance, sensor noise, and actuator saturation models",
+      "Standardized IAE, ISE, overshoot, and settling-time metrics",
+      "Direct benchmark plot export for technical documentation"
+    ]
+  },
+  "tags": [
+    "Simulation",
+    "Benchmark",
+    "CSTR",
+    "MIMO"
+  ],
+  "repoUrl": "https://github.com/HenAuto"
+}

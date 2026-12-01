@@ -1,38 +1,29 @@
-# HenAuto — For Better Process Control (`henauto.github.io`)
+# HenAuto Official Website (`henauto.github.io`)
 
-Official website for **HenAuto** (`Agent for Automatic Control System`), ready for direct deployment on GitHub Pages.
+**For Better Process Control** — 模块化、零构建、面向长期工程维护的 HenAuto 企业技术官网。
 
-## 文件结构 / Structure
+## 核心架构特性
 
-```text
-henauto.github.io/
-├── .nojekyll                 # 禁用 Jekyll，确保静态资源直出
-├── index.html                # 官方主页（含赛博科技风交互闭环控制仿真、愿景架构与联系方式）
-├── projects.html             # 产品与项目展示页（含分类筛选、搜索与详情弹窗）
-├── README.md                 # 部署与维护说明
-└── assets/
-    ├── favicon.svg           # 浏览器标签页 SVG 图标
-    ├── css/
-    │   └── styles.css        # 赛博科技风响应式样式表
-    └── js/
-        ├── projects-data.js  # 产品与项目数据配置（以后新增产品只需编辑这里）
-        └── main.js           # 交互逻辑（闭环仿真、中英切换、项目筛选、弹窗与复制邮箱）
+- **零构建稳健架构（Zero-Build Static + ES Modules）**：原生 HTML5 + 模块化 CSS + 原生 ES Modules，无需维护庞大的 `node_modules` 或易碎的构建链，直接原生托管于 GitHub Pages。
+- **产品资产全自动检索（MD · PDF · PNG/JPG）**：
+  - 将产品陈述文档放入 `products/<slug>/docs/*.md`
+  - 将使用指南放入 `products/<slug>/guides/*.pdf`
+  - 将效果图表放入 `products/<slug>/charts/*.{png,jpg,jpeg,webp}`
+  - 推送后，GitHub Actions（`.github/workflows/sync-product-catalog.yml`）自动扫描并更新 `products/manifest.json` 与离线兜底索引，官网前端自动渲染 Markdown、内嵌预览/下载 PDF，并提供图表灯箱放大。
+- **Google 硬朗工业风技术视觉系统**：高对比度工程网格、精密 1px 边框、等宽遥测字体、实时 Canvas 闭环控制 HUD 仿真器与中英双语切换。
+
+## 本地预览
+
+```bash
+# 1. 如新增或修改了产品文件，先刷新索引（Python 3 或 Node.js 任选其一）
+python3 scripts/build_catalog.py
+# 或: node scripts/build-catalog.mjs
+
+# 2. 启动本地静态服务器预览
+python3 -m http.server 8000
+# 浏览器打开 http://localhost:8000
 ```
 
-## 快速部署到 GitHub Pages / Quick Deploy
+## 维护手册
 
-1. 在 `HenAuto` 组织下创建（或打开）同名公开仓库：`henauto.github.io`。
-2. 将本压缩包解压后的**所有文件及 `assets/` 文件夹**直接上传到仓库根目录（确保 `index.html` 在根目录）。
-3. 进入仓库的 **Settings → Pages**：
-   - **Source** 选择 `Deploy from a branch`
-   - **Branch** 选择 `main`（或 `master`）及 `/ (root)`，点击 **Save**。
-4. 等待 1–2 分钟，即可通过 `https://henauto.github.io` 访问官网。
-
-## 如何添加新产品 / Adding Products
-
-打开 `assets/js/projects-data.js`，在 `window.HENAUTO_PROJECTS` 数组中复制一个对象模板并修改名称、简介、状态标签和 GitHub 仓库地址即可，无需修改 HTML 结构。
-
-## 联系方式 / Contact
-
-- Email: `zhjin73@gmail.com`
-- GitHub: `https://github.com/HenAuto`
+完整的产品发布 SOP、文件命名规范、GitHub 网页端无代码上传流程与常见问题排查，请直接查阅根目录的 **[MAINTENANCE.md](./MAINTENANCE.md)**。

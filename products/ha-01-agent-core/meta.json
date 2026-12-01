@@ -1,0 +1,43 @@
+{
+  "id": "ha-01-agent-core",
+  "code": "HA-01",
+  "order": 1,
+  "featured": true,
+  "category": "control",
+  "status": {
+    "zh": "开发中",
+    "en": "In Development"
+  },
+  "statusType": "active",
+  "name": {
+    "zh": "HenAuto Agent Core",
+    "en": "HenAuto Agent Core"
+  },
+  "tagline": {
+    "zh": "面向连续工业过程控制的安全增强型智能体内核",
+    "en": "Safety-bounded autonomous agent runtime for continuous process control"
+  },
+  "summary": {
+    "zh": "将大语言模型与控制工程约束结合，在严格安全包络与确定性联锁保护下，实现设定值优化、扰动抑制与闭环协同控制。",
+    "en": "Combines deterministic safety envelopes with adaptive control agents for setpoint optimization, disturbance rejection, and bumpless PID fallback."
+  },
+  "highlights": {
+    "zh": [
+      "确定性安全边界与硬件/PLC 联锁优先级保护",
+      "无扰动切换（Bumpless Transfer）至基准 PID 回路",
+      "全链路 SP / PV / MV 遥测审计与可回放日志"
+    ],
+    "en": [
+      "Deterministic safety envelope with PLC interlock priority",
+      "Bumpless fallback to baseline PID loops on watchdog events",
+      "Full SP / PV / MV telemetry auditing and replay logs"
+    ]
+  },
+  "tags": [
+    "Process Control",
+    "Control Agent",
+    "Safety Envelope",
+    "PID"
+  ],
+  "repoUrl": "https://github.com/HenAuto"
+}

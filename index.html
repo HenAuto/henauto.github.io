@@ -1,242 +1,218 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HenAuto — For Better Process Control | Agent for Automatic Control System</title>
-  <meta name="description" content="HenAuto — For Better Process Control. Agent for Automatic Control System.">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HenAuto — For Better Process Control</title>
+  <meta name="description" content="HenAuto — 面向连续工业过程控制的安全增强型智能体、回路自动整定与数字仿真平台。" />
+  <meta property="og:title" content="HenAuto — For Better Process Control" />
+  <meta property="og:description" content="Safety-bounded autonomous control agents, automated PID tuning, and reproducible plant simulation benchmarks." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://henauto.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "HenAuto",
+    "url": "https://henauto.github.io/",
+    "email": "zhjin73@gmail.com",
+    "sameAs": ["https://github.com/HenAuto"],
+    "slogan": "For Better Process Control"
+  }
+  </script>
 </head>
 <body>
   <header class="site-header">
-    <div class="container nav-inner">
-      <a class="brand" href="index.html">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html#top" aria-label="HenAuto Home">
         <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <rect width="64" height="64" rx="14" fill="#0F172A"/>
-          <path d="M18 18V46M18 32H34M34 18V46" stroke="#FFFFFF" stroke-width="4" stroke-linecap="square"/>
-          <path d="M39 32C39 25.5 43.8 21 50 21" stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round"/>
-          <circle cx="34" cy="32" r="3.5" fill="#38BDF8"/>
-          <circle cx="50" cy="21" r="2.8" fill="#FFFFFF"/>
+          <rect width="64" height="64" rx="6" fill="#111722" stroke="#2B384B" stroke-width="2"/>
+          <path d="M16 18V46M16 32H34M34 18V46" stroke="#E8EAED" stroke-width="5" stroke-linecap="square"/>
+          <path d="M40 36L46 22L52 36" stroke="#4285F4" stroke-width="4.2" stroke-linecap="square"/>
+          <circle cx="46" cy="44" r="3.5" fill="#34A853"/>
         </svg>
-        <div class="brand-text">
-          <span class="brand-name">Hen<span>Auto</span></span>
+        <span class="brand-text">
+          <span class="brand-name">HenAuto</span>
           <span class="brand-sub">For Better Process Control</span>
-        </div>
+        </span>
       </a>
 
-      <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
-        <a class="nav-link active" href="index.html" data-i18n="nav.home">主页</a>
-        <a class="nav-link" href="projects.html" data-i18n="nav.projects">产品与项目</a>
-        <a class="nav-link" href="#contact" data-i18n="nav.contact">联系我们</a>
+      <nav class="site-nav" id="siteNav" aria-label="Primary Navigation">
+        <a class="nav-link active" href="index.html#top" data-i18n="nav.home">首页</a>
+        <a class="nav-link" href="projects.html" data-i18n="nav.projects">项目目录</a>
+        <a class="nav-link" href="index.html#contact" data-i18n="nav.contact">联系我们</a>
       </nav>
 
-      <div class="nav-actions">
-        <button type="button" class="lang-toggle" id="langToggle">EN / 中文</button>
-        <a class="btn btn-secondary btn-sm" href="https://github.com/HenAuto" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">☰</button>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language Switch">
+          <button type="button" class="lang-btn active" data-lang="zh">ZH</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">☰</button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero Section -->
-    <section class="hero">
+    <!-- Hero & Live Closed-Loop Simulator -->
+    <section class="hero-section" id="top">
       <div class="container hero-grid">
-        <div>
-          <div class="status-pill">
-            <span class="status-dot"></span>
-            <span data-i18n="hero.status">SYS.ONLINE // AGENT FOR AUTOMATIC CONTROL SYSTEM</span>
-          </div>
-          <h1 class="hero-title">
-            <span data-i18n="hero.title.pre">面向下一代工业过程的</span><br>
-            <span class="accent-text" data-i18n="hero.title.accent">自动控制智能体</span>
-          </h1>
-          <p class="hero-tagline" data-i18n="hero.tagline">HenAuto — For Better Process Control</p>
-          <p class="hero-desc" data-i18n="hero.desc">
-            HenAuto 致力于构建面向自动控制系统的智能体（Agent for Automatic Control System），将大模型的复杂推理能力与经典/现代控制理论的确定性闭环执行相融合，让复杂工业过程更稳定、更自适应、更易运维。
+        <div class="hero-copy">
+          <span class="section-kicker" data-i18n="hero.kicker">INDUSTRIAL PROCESS CONTROL // AI RUNTIME</span>
+          <h1 class="hero-title" data-i18n="hero.title">面向工业过程控制的下一代智能控制架构</h1>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            HenAuto 专注于连续过程工业的闭环控制智能体、回路自动整定与高保真数字仿真，在确定性安全边界内提升控制品质。
           </p>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="projects.html" data-i18n="hero.cta.projects">探索产品矩阵</a>
-            <a class="btn btn-secondary" href="#contact" data-i18n="hero.cta.contact">联系合作</a>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="projects.html" data-i18n="hero.ctaProjects">浏览产品与文档</a>
+            <a class="btn" href="#contact" data-i18n="hero.ctaContact">技术合作联系</a>
           </div>
-          <div class="hero-meta">
-            <div class="hero-meta-item">
-              <span data-i18n="hero.meta.org">GitHub 组织</span>:
-              <strong>henauto.github.io</strong>
+          <div class="hero-specs">
+            <div class="spec-cell">
+              <span class="spec-label" data-i18n="hero.spec1Label">CONTROL LOOP</span>
+              <span class="spec-value" data-i18n="hero.spec1Val">SP / PV / MV</span>
             </div>
-            <div class="hero-meta-item">
-              <span data-i18n="hero.meta.focus">核心方向</span>:
-              <strong data-i18n="hero.meta.focusVal">过程控制 · 智能体闭环</strong>
+            <div class="spec-cell">
+              <span class="spec-label" data-i18n="hero.spec2Label">SAFETY MODEL</span>
+              <span class="spec-value" data-i18n="hero.spec2Val">Deterministic Clamp</span>
             </div>
-            <div class="hero-meta-item">
-              <span data-i18n="hero.meta.email">官方联系</span>:
-              <a href="mailto:zhjin73@gmail.com" style="color:var(--accent);"><strong>zhjin73@gmail.com</strong></a>
+            <div class="spec-cell">
+              <span class="spec-label" data-i18n="hero.spec3Label">ASSET PIPELINE</span>
+              <span class="spec-value" data-i18n="hero.spec3Val">MD · PDF · PNG Auto</span>
             </div>
           </div>
         </div>
 
-        <!-- Interactive Control Loop HUD -->
-        <div class="hud-panel">
-          <div class="hud-header">
-            <div class="hud-title-group">
-              <span class="hud-label" data-i18n="hud.label">LIVE TELEMETRY // CLOSED-LOOP SIM</span>
-              <span class="hud-heading" data-i18n="hud.heading">交互式过程控制闭环仿真</span>
+        <div class="sim-panel" aria-label="Interactive Closed-Loop Control Simulator">
+          <div class="sim-topbar">
+            <div class="sim-title-group">
+              <span class="sim-dot" aria-hidden="true"></span>
+              <span class="sim-title" data-i18n="sim.title">CLOSED-LOOP SIMULATOR // REAL-TIME HUD</span>
             </div>
-            <span class="hud-badge" id="hudState" data-i18n="hud.state.locked">LOCKED · 稳态</span>
+            <div class="sim-controls">
+              <div class="mode-switch" role="group" aria-label="Controller Mode">
+                <button type="button" class="mode-btn active" data-mode="agent">AGENT</button>
+                <button type="button" class="mode-btn" data-mode="pid">PID</button>
+              </div>
+              <button type="button" class="btn btn-sm" id="disturbBtn" data-i18n="sim.disturb">注入扰动</button>
+              <button type="button" class="btn btn-sm" id="resetSimBtn" data-i18n="sim.reset">重置</button>
+            </div>
           </div>
 
-          <div class="canvas-wrap">
+          <div class="sim-canvas-wrap">
             <canvas id="controlCanvas"></canvas>
-            <div class="canvas-legend">
-              <span class="legend-item"><span class="legend-swatch" style="background:#d97706;"></span>SP</span>
-              <span class="legend-item"><span class="legend-swatch" style="background:#0284c7;"></span>PV</span>
-              <span class="legend-item"><span class="legend-swatch" style="background:#4f46e5;"></span>MV</span>
-            </div>
           </div>
 
-          <div class="telemetry-grid">
-            <div class="tele-cell">
-              <div class="tele-key" data-i18n="hud.key.sp">设定值 (SP)</div>
-              <div class="tele-val amber" id="valSp">68.0%</div>
-            </div>
-            <div class="tele-cell">
-              <div class="tele-key" data-i18n="hud.key.pv">过程变量 (PV)</div>
-              <div class="tele-val cyan" id="valPv">68.0%</div>
-            </div>
-            <div class="tele-cell">
-              <div class="tele-key" data-i18n="hud.key.err">实时偏差 (ERR)</div>
-              <div class="tele-val emerald" id="valErr">+0.00</div>
-            </div>
-            <div class="tele-cell">
-              <div class="tele-key" data-i18n="hud.key.mode">控制模式</div>
-              <div class="tele-val" id="valMode">AGENT</div>
-            </div>
+          <div class="sim-legend">
+            <span class="legend-item">
+              <span class="legend-swatch" style="background:#9aa0a6;"></span>
+              <span data-i18n="sim.legendSp">设定值 SP</span>
+            </span>
+            <span class="legend-item">
+              <span class="legend-swatch" style="background:#4285f4;"></span>
+              <span data-i18n="sim.legendPv">过程变量 PV</span>
+            </span>
+            <span class="legend-item">
+              <span class="legend-swatch" style="background:#fbbc04;"></span>
+              <span data-i18n="sim.legendMv">控制输出 MV</span>
+            </span>
           </div>
 
-          <div class="hud-controls">
-            <div class="mode-switch">
-              <button type="button" class="mode-btn active" data-sim-mode="agent" data-i18n="hud.mode.agent">HenAuto 智能体</button>
-              <button type="button" class="mode-btn" data-sim-mode="pid" data-i18n="hud.mode.pid">传统 PID</button>
+          <div class="sim-telemetry">
+            <div class="tele-cell">
+              <span class="tele-label" data-i18n="sim.teleMode">控制模式</span>
+              <span class="tele-val" id="teleMode">AGENT</span>
             </div>
-            <label class="sp-control">
-              <span data-i18n="hud.sp">设定值 SP</span>
-              <input type="range" id="spSlider" min="20" max="85" value="68">
-            </label>
-            <button type="button" class="btn btn-secondary btn-sm" id="disturbBtn" data-i18n="hud.disturb">注入扰动</button>
+            <div class="tele-cell">
+              <span class="tele-label" data-i18n="sim.teleErr">实时偏差 |e|</span>
+              <span class="tele-val" id="teleErr">0.000</span>
+            </div>
+            <div class="tele-cell">
+              <span class="tele-label" data-i18n="sim.teleOver">峰值超调</span>
+              <span class="tele-val" id="teleOver">0.0%</span>
+            </div>
+            <div class="tele-cell">
+              <span class="tele-label" data-i18n="sim.teleIae">累计误差 IAE</span>
+              <span class="tele-val" id="teleIae">0.00</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Architecture / Vision Section -->
-    <section class="section section-divider" id="vision">
+    <!-- Core Architecture Pillars -->
+    <section class="section" id="focus">
       <div class="container">
         <div class="section-header">
-          <div class="section-kicker" data-i18n="vision.kicker">ARCHITECTURE // THREE-LAYER LOOP</div>
-          <h2 class="section-title" data-i18n="vision.title">以安全闭环为核心的智能体控制架构</h2>
-          <p class="section-subtitle" data-i18n="vision.subtitle">
-            不替代确定性安全底线，而是通过分层智能体架构持续提升过程控制系统的抗扰动与自适应能力。
-          </p>
+          <div>
+            <span class="section-kicker" data-i18n="focus.kicker">CORE ARCHITECTURE</span>
+            <h2 class="section-title" data-i18n="focus.title">核心技术方向</h2>
+            <p class="section-desc" data-i18n="focus.desc">以工程确定性为前提，构建从底层工业总线到上层控制智能体的可验证技术栈。</p>
+          </div>
         </div>
-
-        <div class="grid-3">
-          <article class="cyber-card">
-            <div class="card-index">LAYER 01 // PERCEPTION</div>
-            <div class="card-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M2 12h4l3-7 4 14 3-7h6"/>
-              </svg>
-            </div>
-            <h3 class="card-title" data-i18n="vision.c1.title">多源感知与实时遥测</h3>
-            <p class="card-body" data-i18n="vision.c1.body">
-              统一接入过程变量、设备状态与操作日志，实时识别工况切换、传感器漂移与异常振荡信号，为上层决策提供高信噪比上下文。
-            </p>
-            <div class="tag-row">
-              <span class="tag cyan">Time-Series</span>
-              <span class="tag">State Estimation</span>
-            </div>
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <span class="pillar-index">01 // RUNTIME</span>
+            <h3 data-i18n="focus.p1Title">安全包络与闭环智能体</h3>
+            <p data-i18n="focus.p1Desc">严格遵循硬件联锁与限幅约束，实现无扰动切换至基准 PID，保障工业现场零风险试运行。</p>
           </article>
-
-          <article class="cyber-card">
-            <div class="card-index">LAYER 02 // REASONING</div>
-            <div class="card-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="4" y="4" width="16" height="16" rx="3"/>
-                <path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/>
-              </svg>
-            </div>
-            <h3 class="card-title" data-i18n="vision.c2.title">智能体控制与决策内核</h3>
-            <p class="card-body" data-i18n="vision.c2.body">
-              融合机理模型与智能体推理能力，自动完成回路诊断、PID/MPC 参数协同整定与多目标工况优化，输出可解释的控制建议。
-            </p>
-            <div class="tag-row">
-              <span class="tag indigo">Control Agent</span>
-              <span class="tag">PID / MPC</span>
-            </div>
+          <article class="pillar-card">
+            <span class="pillar-index">02 // OPTIMIZATION</span>
+            <h3 data-i18n="focus.p2Title">自动辨识与回路整定</h3>
+            <p data-i18n="focus.p2Desc">从阶跃试验或运行数据中自动提取 FOPDT 特征并综合鲁棒 PID 参数，大幅降低人工维护成本。</p>
           </article>
-
-          <article class="cyber-card">
-            <div class="card-index">LAYER 03 // EXECUTION</div>
-            <div class="card-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                <path d="M9 12l2 2 4-4"/>
-              </svg>
-            </div>
-            <h3 class="card-title" data-i18n="vision.c3.title">确定性安全闭环执行</h3>
-            <p class="card-body" data-i18n="vision.c3.body">
-              所有控制指令均经过物理边界校验、速率限制与人工确认闸门，支持一键回退至本地基准控制器，确保工业现场安全可控。
-            </p>
-            <div class="tag-row">
-              <span class="tag emerald">Safety Guardrails</span>
-              <span class="tag">Fail-Safe</span>
-            </div>
+          <article class="pillar-card">
+            <span class="pillar-index">03 // INFRASTRUCTURE</span>
+            <h3 data-i18n="focus.p3Title">数字沙盒与边缘桥接</h3>
+            <p data-i18n="focus.p3Desc">通过标准化基准仿真验证算法边界，经由低延迟只读影子网关安全接入现场 OPC UA / Modbus。</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Featured Projects Preview -->
-    <section class="section section-divider" id="featured">
+    <!-- Featured Projects Roadmap -->
+    <section class="section" id="featured">
       <div class="container">
         <div class="section-header">
-          <div class="section-kicker" data-i18n="featured.kicker">PRODUCT MATRIX // PREVIEW</div>
-          <h2 class="section-title" data-i18n="featured.title">核心产品方向与开源路线图</h2>
-          <p class="section-subtitle" data-i18n="featured.subtitle">
-            HenAuto 将围绕控制智能体运行时、回路整定、过程仿真基准与工业协议网关持续发布产品与开源工具。
-          </p>
+          <div>
+            <span class="section-kicker" data-i18n="featured.kicker">PRODUCT ROADMAP & ASSETS</span>
+            <h2 class="section-title" data-i18n="featured.title">精选项目与产品资产</h2>
+            <p class="section-desc" data-i18n="featured.desc">点击任意项目卡片即可在线查阅自动检索的 Markdown 陈述文档、PDF 使用指南与效果图表。</p>
+          </div>
+          <a class="btn" href="projects.html" data-i18n="featured.viewAll">查看全部项目 →</a>
         </div>
-
-        <div class="grid-3" id="featuredGrid"></div>
-
-        <div style="margin-top: 24px;">
-          <a class="btn btn-secondary" href="projects.html" data-i18n="featured.cta">查看全部项目与架构详情</a>
-        </div>
+        <div class="projects-grid" id="featuredGrid"></div>
       </div>
     </section>
 
     <!-- Contact Section -->
-    <section class="section section-divider" id="contact">
+    <section class="section" id="contact">
       <div class="container">
-        <div class="contact-panel">
+        <div class="section-header">
           <div>
-            <div class="section-kicker" data-i18n="contact.kicker">CONNECT // COLLABORATION</div>
-            <h2 class="section-title" data-i18n="contact.title">与 HenAuto 建立联系</h2>
-            <p class="section-subtitle" data-i18n="contact.subtitle">
-              无论是过程控制智能体技术交流、工业场景试点合作，还是开源社区共建，欢迎随时通过邮件联系我们。
-            </p>
+            <span class="section-kicker" data-i18n="contact.kicker">CONTACT & OPEN SOURCE</span>
+            <h2 class="section-title" data-i18n="contact.title">联系我们</h2>
+            <p class="section-desc" data-i18n="contact.desc">欢迎围绕工业过程控制、智能体算法验证与开源生态开展交流与合作。</p>
           </div>
-
-          <div class="email-box">
-            <span class="hud-label" data-i18n="contact.terminal.label">DIRECT CHANNEL // OFFICIAL EMAIL</span>
-            <div class="email-line">
-              <a class="email-address" href="mailto:zhjin73@gmail.com">zhjin73@gmail.com</a>
-            </div>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3 data-i18n="contact.emailTitle">电子邮件</h3>
+            <p class="section-desc" style="margin:0;" data-i18n="contact.emailDesc">技术交流、项目合作与文档反馈</p>
+            <div class="contact-value">zhjin73@gmail.com</div>
             <div class="contact-actions">
-              <a class="btn btn-primary btn-sm" href="mailto:zhjin73@gmail.com" data-i18n="contact.btn.mail">发送邮件</a>
-              <button type="button" class="btn btn-secondary btn-sm" data-copy-email data-i18n="contact.btn.copy">复制邮箱</button>
-              <a class="btn btn-secondary btn-sm" href="https://github.com/HenAuto" target="_blank" rel="noopener noreferrer" data-i18n="contact.btn.github">访问 GitHub 组织</a>
+              <button type="button" class="btn btn-primary" id="copyEmailBtn" data-i18n="contact.copyEmail">复制邮箱地址</button>
+              <a class="btn" href="mailto:zhjin73@gmail.com" data-i18n="contact.sendEmail">发送邮件</a>
+            </div>
+          </div>
+          <div class="contact-card">
+            <h3 data-i18n="contact.githubTitle">GitHub 组织</h3>
+            <p class="section-desc" style="margin:0;" data-i18n="contact.githubDesc">开源代码仓库、产品资产目录与版本发布</p>
+            <div class="contact-value">https://github.com/HenAuto</div>
+            <div class="contact-actions">
+              <a class="btn btn-primary" href="https://github.com/HenAuto" target="_blank" rel="noopener noreferrer" data-i18n="contact.visitGithub">访问 HenAuto GitHub →</a>
             </div>
           </div>
         </div>
@@ -246,22 +222,44 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>
-        <strong style="color:var(--ink-primary);" data-i18n="footer.tagline">HenAuto — For Better Process Control</strong>
-        <span class="mono" style="margin-left:10px; font-size:0.78rem;">© 2026 HenAuto</span>
-      </div>
-      <div class="footer-links mono" style="font-size:0.8rem;">
-        <a href="index.html" data-i18n="nav.home">主页</a>
-        <a href="projects.html" data-i18n="nav.projects">产品与项目</a>
-        <a href="mailto:zhjin73@gmail.com">zhjin73@gmail.com</a>
-        <a href="https://github.com/HenAuto" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
+      <span data-i18n="footer.rights">© 2026 HenAuto — For Better Process Control</span>
+      <span class="footer-meta" data-i18n="footer.meta">ARCHITECTURE: ZERO-BUILD STATIC + AUTO ASSET CATALOG</span>
     </div>
   </footer>
 
+  <!-- Unified Product Detail & Auto-Asset Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span class="code-badge" id="modalCode">HA-01</span>
+            <span class="status-badge" id="modalStatus">Active</span>
+          </div>
+          <h3 id="modalTitle" style="margin:0;font-size:1.3rem;">Product Title</h3>
+          <p id="modalTagline" style="margin:4px 0 0;color:var(--ink-secondary);font-size:0.9rem;"></p>
+        </div>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close">×</button>
+      </div>
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab active" data-tab="overview" data-i18n="modal.tabOverview">概览</button>
+        <button type="button" class="modal-tab" data-tab="docs"><span data-i18n="modal.tabDocs">陈述文档 (MD)</span> <span id="tabDocsCount">(0)</span></button>
+        <button type="button" class="modal-tab" data-tab="guides"><span data-i18n="modal.tabGuides">使用指南 (PDF)</span> <span id="tabGuidesCount">(0)</span></button>
+        <button type="button" class="modal-tab" data-tab="charts"><span data-i18n="modal.tabCharts">效果图表 (IMG)</span> <span id="tabChartsCount">(0)</span></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Chart Lightbox -->
+  <div class="lightbox" id="chartLightbox" role="dialog" aria-label="Chart Preview">
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="assets/js/data/catalog-fallback.js"></script>
   <script src="assets/js/projects-data.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>

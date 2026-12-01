@@ -1,0 +1,291 @@
+{
+  "schemaVersion": "2.0",
+  "generatedAt": "2026-12-01T12:00:33Z",
+  "count": 4,
+  "products": [
+    {
+      "id": "ha-01-agent-core",
+      "code": "HA-01",
+      "order": 1,
+      "featured": true,
+      "category": "control",
+      "status": {
+        "zh": "开发中",
+        "en": "In Development"
+      },
+      "statusType": "active",
+      "name": {
+        "zh": "HenAuto Agent Core",
+        "en": "HenAuto Agent Core"
+      },
+      "tagline": {
+        "zh": "面向连续工业过程控制的安全增强型智能体内核",
+        "en": "Safety-bounded autonomous agent runtime for continuous process control"
+      },
+      "summary": {
+        "zh": "将大语言模型与控制工程约束结合，在严格安全包络与确定性联锁保护下，实现设定值优化、扰动抑制与闭环协同控制。",
+        "en": "Combines deterministic safety envelopes with adaptive control agents for setpoint optimization, disturbance rejection, and bumpless PID fallback."
+      },
+      "highlights": {
+        "zh": [
+          "确定性安全边界与硬件/PLC 联锁优先级保护",
+          "无扰动切换（Bumpless Transfer）至基准 PID 回路",
+          "全链路 SP / PV / MV 遥测审计与可回放日志"
+        ],
+        "en": [
+          "Deterministic safety envelope with PLC interlock priority",
+          "Bumpless fallback to baseline PID loops on watchdog events",
+          "Full SP / PV / MV telemetry auditing and replay logs"
+        ]
+      },
+      "tags": [
+        "Process Control",
+        "Control Agent",
+        "Safety Envelope",
+        "PID"
+      ],
+      "repoUrl": "https://github.com/HenAuto",
+      "slug": "ha-01-agent-core",
+      "assets": {
+        "docs": [
+          {
+            "name": "overview.md",
+            "title": "HenAuto Agent Core (HA-01)",
+            "path": "products/ha-01-agent-core/docs/overview.md",
+            "sizeKB": 1.1
+          }
+        ],
+        "guides": [
+          {
+            "name": "HA-01-User-Guide.pdf",
+            "title": "HA 01 User Guide",
+            "path": "products/ha-01-agent-core/guides/HA-01-User-Guide.pdf",
+            "sizeKB": 33.9
+          }
+        ],
+        "charts": [
+          {
+            "name": "step-response-comparison.png",
+            "title": "step response comparison",
+            "path": "products/ha-01-agent-core/charts/step-response-comparison.png",
+            "ext": "png",
+            "sizeKB": 106.3
+          }
+        ]
+      }
+    },
+    {
+      "id": "ha-02-looptune-agent",
+      "code": "HA-02",
+      "order": 2,
+      "featured": true,
+      "category": "control",
+      "status": {
+        "zh": "路线图",
+        "en": "Roadmap"
+      },
+      "statusType": "roadmap",
+      "name": {
+        "zh": "LoopTune Agent",
+        "en": "LoopTune Agent"
+      },
+      "tagline": {
+        "zh": "自动化回路辨识与 PID 参数整定助手",
+        "en": "Automated loop identification and PID tuning assistant"
+      },
+      "summary": {
+        "zh": "基于历史运行数据或阶跃响应实验自动辨识 FOPDT 等过程模型，并按鲁棒性偏好生成可验证的 PID 参数整定方案。",
+        "en": "Identifies process dynamics from step-test or historical telemetry and synthesizes verifiable PID gains under configurable robustness margins."
+      },
+      "highlights": {
+        "zh": [
+          "自动检测阶跃响应并拟合增益、时间常数与纯滞后",
+          "支持保守 / 均衡 / 快速抗扰多档整定策略",
+          "输出整定前后 IAE 与超调量仿真对比报告"
+        ],
+        "en": [
+          "Automated FOPDT process identification from telemetry",
+          "Configurable conservative, balanced, and aggressive tuning profiles",
+          "Before/after IAE and overshoot simulation verification"
+        ]
+      },
+      "tags": [
+        "PID Tuning",
+        "System ID",
+        "FOPDT",
+        "Diagnostics"
+      ],
+      "repoUrl": "https://github.com/HenAuto",
+      "slug": "ha-02-looptune-agent",
+      "assets": {
+        "docs": [
+          {
+            "name": "overview.md",
+            "title": "LoopTune Agent (HA-02)",
+            "path": "products/ha-02-looptune-agent/docs/overview.md",
+            "sizeKB": 0.6
+          }
+        ],
+        "guides": [
+          {
+            "name": "HA-02-User-Guide.pdf",
+            "title": "HA 02 User Guide",
+            "path": "products/ha-02-looptune-agent/guides/HA-02-User-Guide.pdf",
+            "sizeKB": 29.3
+          }
+        ],
+        "charts": [
+          {
+            "name": "loop-tuning-convergence.png",
+            "title": "loop tuning convergence",
+            "path": "products/ha-02-looptune-agent/charts/loop-tuning-convergence.png",
+            "ext": "png",
+            "sizeKB": 89.8
+          }
+        ]
+      }
+    },
+    {
+      "id": "ha-03-plantsim-lab",
+      "code": "HA-03",
+      "order": 3,
+      "featured": true,
+      "category": "simulation",
+      "status": {
+        "zh": "路线图",
+        "en": "Roadmap"
+      },
+      "statusType": "roadmap",
+      "name": {
+        "zh": "PlantSim-Lab",
+        "en": "PlantSim-Lab"
+      },
+      "tagline": {
+        "zh": "过程控制算法基准测试与数字沙盒环境",
+        "en": "Standardized process control benchmark and digital sandbox"
+      },
+      "summary": {
+        "zh": "提供覆盖一阶惯性、大纯滞后、非线性反应釜（CSTR）及多变量耦合（MIMO）的标准测试场景，用于统一评估 PID、MPC 与智能体控制算法。",
+        "en": "Provides reproducible benchmark plants—FOPDT, nonlinear CSTR, and coupled MIMO loops—for fair evaluation of PID, MPC, and control agents."
+      },
+      "highlights": {
+        "zh": [
+          "可复现的扰动注入、测量噪声与执行器饱和建模",
+          "内置 IAE / ISE / 超调量 / 调节时间标准评测指标",
+          "支持导出高清对比图表直接归档至产品文档"
+        ],
+        "en": [
+          "Reproducible disturbance, sensor noise, and actuator saturation models",
+          "Standardized IAE, ISE, overshoot, and settling-time metrics",
+          "Direct benchmark plot export for technical documentation"
+        ]
+      },
+      "tags": [
+        "Simulation",
+        "Benchmark",
+        "CSTR",
+        "MIMO"
+      ],
+      "repoUrl": "https://github.com/HenAuto",
+      "slug": "ha-03-plantsim-lab",
+      "assets": {
+        "docs": [
+          {
+            "name": "overview.md",
+            "title": "PlantSim-Lab (HA-03)",
+            "path": "products/ha-03-plantsim-lab/docs/overview.md",
+            "sizeKB": 0.5
+          }
+        ],
+        "guides": [
+          {
+            "name": "HA-03-User-Guide.pdf",
+            "title": "HA 03 User Guide",
+            "path": "products/ha-03-plantsim-lab/guides/HA-03-User-Guide.pdf",
+            "sizeKB": 30.5
+          }
+        ],
+        "charts": [
+          {
+            "name": "plant-dynamics-benchmark.png",
+            "title": "plant dynamics benchmark",
+            "path": "products/ha-03-plantsim-lab/charts/plant-dynamics-benchmark.png",
+            "ext": "png",
+            "sizeKB": 73.8
+          }
+        ]
+      }
+    },
+    {
+      "id": "ha-04-edgebridge-io",
+      "code": "HA-04",
+      "order": 4,
+      "featured": true,
+      "category": "edge",
+      "status": {
+        "zh": "规划中",
+        "en": "Planned"
+      },
+      "statusType": "planned",
+      "name": {
+        "zh": "EdgeBridge IO",
+        "en": "EdgeBridge IO"
+      },
+      "tagline": {
+        "zh": "低延迟工业协议网关与边缘遥测桥接层",
+        "en": "Low-latency industrial protocol gateway and edge telemetry bridge"
+      },
+      "summary": {
+        "zh": "打通 OPC UA、Modbus 与 MQTT 等现场总线协议，提供点位映射、限速写保护、断网环形缓存与只读影子模式。",
+        "en": "Connects OPC UA, Modbus, and MQTT field buses to HenAuto runtime with tag validation, write rate-limiting, ring-buffer logging, and read-only shadow mode."
+      },
+      "highlights": {
+        "zh": [
+          "默认只读影子模式（Shadow Mode），降低现场接入风险",
+          "毫秒级确定性采集周期与心跳看门狗机制",
+          "本地环形缓冲，网络波动不丢遥测数据"
+        ],
+        "en": [
+          "Read-only shadow mode by default for safe field onboarding",
+          "Deterministic polling cycles with heartbeat watchdog",
+          "Local ring-buffer telemetry resilient to network drops"
+        ]
+      },
+      "tags": [
+        "OPC UA",
+        "Modbus",
+        "Edge",
+        "Telemetry"
+      ],
+      "repoUrl": "https://github.com/HenAuto",
+      "slug": "ha-04-edgebridge-io",
+      "assets": {
+        "docs": [
+          {
+            "name": "overview.md",
+            "title": "EdgeBridge IO (HA-04)",
+            "path": "products/ha-04-edgebridge-io/docs/overview.md",
+            "sizeKB": 0.4
+          }
+        ],
+        "guides": [
+          {
+            "name": "HA-04-User-Guide.pdf",
+            "title": "HA 04 User Guide",
+            "path": "products/ha-04-edgebridge-io/guides/HA-04-User-Guide.pdf",
+            "sizeKB": 29.8
+          }
+        ],
+        "charts": [
+          {
+            "name": "edge-latency-profile.png",
+            "title": "edge latency profile",
+            "path": "products/ha-04-edgebridge-io/charts/edge-latency-profile.png",
+            "ext": "png",
+            "sizeKB": 95.2
+          }
+        ]
+      }
+    }
+  ]
+}

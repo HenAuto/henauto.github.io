@@ -1,0 +1,43 @@
+{
+  "id": "ha-04-edgebridge-io",
+  "code": "HA-04",
+  "order": 4,
+  "featured": true,
+  "category": "edge",
+  "status": {
+    "zh": "规划中",
+    "en": "Planned"
+  },
+  "statusType": "planned",
+  "name": {
+    "zh": "EdgeBridge IO",
+    "en": "EdgeBridge IO"
+  },
+  "tagline": {
+    "zh": "低延迟工业协议网关与边缘遥测桥接层",
+    "en": "Low-latency industrial protocol gateway and edge telemetry bridge"
+  },
+  "summary": {
+    "zh": "打通 OPC UA、Modbus 与 MQTT 等现场总线协议，提供点位映射、限速写保护、断网环形缓存与只读影子模式。",
+    "en": "Connects OPC UA, Modbus, and MQTT field buses to HenAuto runtime with tag validation, write rate-limiting, ring-buffer logging, and read-only shadow mode."
+  },
+  "highlights": {
+    "zh": [
+      "默认只读影子模式（Shadow Mode），降低现场接入风险",
+      "毫秒级确定性采集周期与心跳看门狗机制",
+      "本地环形缓冲，网络波动不丢遥测数据"
+    ],
+    "en": [
+      "Read-only shadow mode by default for safe field onboarding",
+      "Deterministic polling cycles with heartbeat watchdog",
+      "Local ring-buffer telemetry resilient to network drops"
+    ]
+  },
+  "tags": [
+    "OPC UA",
+    "Modbus",
+    "Edge",
+    "Telemetry"
+  ],
+  "repoUrl": "https://github.com/HenAuto"
+}

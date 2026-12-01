@@ -1,0 +1,43 @@
+{
+  "id": "ha-02-looptune-agent",
+  "code": "HA-02",
+  "order": 2,
+  "featured": true,
+  "category": "control",
+  "status": {
+    "zh": "路线图",
+    "en": "Roadmap"
+  },
+  "statusType": "roadmap",
+  "name": {
+    "zh": "LoopTune Agent",
+    "en": "LoopTune Agent"
+  },
+  "tagline": {
+    "zh": "自动化回路辨识与 PID 参数整定助手",
+    "en": "Automated loop identification and PID tuning assistant"
+  },
+  "summary": {
+    "zh": "基于历史运行数据或阶跃响应实验自动辨识 FOPDT 等过程模型，并按鲁棒性偏好生成可验证的 PID 参数整定方案。",
+    "en": "Identifies process dynamics from step-test or historical telemetry and synthesizes verifiable PID gains under configurable robustness margins."
+  },
+  "highlights": {
+    "zh": [
+      "自动检测阶跃响应并拟合增益、时间常数与纯滞后",
+      "支持保守 / 均衡 / 快速抗扰多档整定策略",
+      "输出整定前后 IAE 与超调量仿真对比报告"
+    ],
+    "en": [
+      "Automated FOPDT process identification from telemetry",
+      "Configurable conservative, balanced, and aggressive tuning profiles",
+      "Before/after IAE and overshoot simulation verification"
+    ]
+  },
+  "tags": [
+    "PID Tuning",
+    "System ID",
+    "FOPDT",
+    "Diagnostics"
+  ],
+  "repoUrl": "https://github.com/HenAuto"
+}
