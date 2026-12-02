@@ -1,4 +1,4 @@
-/* Shared UI Utilities: Toast, Email Copy, Mobile Menu, Single-Page Scroll-Spy */
+/* Shared UI Utilities: Toast, Email Copy, Copy Logo SVG, Scroll-Spy & Reveal */
 import { t } from './i18n.js';
 
 let toastTimer = null;
@@ -12,13 +12,13 @@ export function showToast(message) {
   toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
 }
 
-export async function copyEmail(email = 'zhjin73@gmail.com') {
+async function copyText(text, toastMsg) {
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(email);
+      await navigator.clipboard.writeText(text);
     } else {
       const ta = document.createElement('textarea');
-      ta.value = email;
+      ta.value = text;
       ta.style.position = 'fixed';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
@@ -26,10 +26,34 @@ export async function copyEmail(email = 'zhjin73@gmail.com') {
       document.execCommand('copy');
       ta.remove();
     }
-    showToast(t('toast.emailCopied'));
+    showToast(toastMsg);
   } catch (_) {
-    showToast(email);
+    showToast(toastMsg);
   }
+}
+
+export function copyEmail(email = 'zhjin73@gmail.com') {
+  return copyText(email, t('toast.emailCopied'));
+}
+
+export function initScrollReveal() {
+  const els = document.querySelectorAll('.reveal');
+  if (!els.length || !('IntersectionObserver' in window)) {
+    els.forEach((el) => el.classList.add('in-view'));
+    return;
+  }
+  const obs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+  );
+  els.forEach((el) => obs.observe(el));
 }
 
 export function initScrollSpy() {
@@ -61,15 +85,11 @@ export function initScrollSpy() {
       progressBar.style.width = `${Math.min(100, Math.max(0, (scrollTop / docHeight) * 100))}%`;
     }
 
-    // Determine active section based on viewport anchor line (header + 120px)
-    const anchorY = scrollTop + 140;
+    const anchorY = scrollTop + 150;
     let currentId = sections[0].id;
     for (const item of sections) {
-      if (item.section.offsetTop <= anchorY) {
-        currentId = item.id;
-      }
+      if (item.section.offsetTop <= anchorY) currentId = item.id;
     }
-    // Snap to last section when scrolled near bottom
     if (window.innerHeight + scrollTop >= document.documentElement.scrollHeight - 24) {
       currentId = sections[sections.length - 1].id;
     }
@@ -95,9 +115,16 @@ export function initHeaderNavigation() {
   }
 
   const copyBtn = document.getElementById('copyEmailBtn');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', () => copyEmail('zhjin73@gmail.com'));
+  if (copyBtn) copyBtn.addEventListener('click', () => copyEmail('zhjin73@gmail.com'));
+
+  const copySvgBtn = document.getElementById('copyLogoSvgBtn');
+  if (copySvgBtn) {
+    copySvgBtn.addEventListener('click', () => {
+      const svg = document.getElementById('brandMarkSvg');
+      if (svg) copyText(svg.outerHTML, t('toast.svgCopied'));
+    });
   }
 
   initScrollSpy();
+  initScrollReveal();
 }

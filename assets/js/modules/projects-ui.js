@@ -44,7 +44,7 @@ function createProductDossier(product, index) {
   card.innerHTML = `
     <div class="dossier-topbar">
       <div class="dossier-id-group">
-        <span class="chapter-num">${stepCode}</span>
+        <span class="step-badge">${stepCode}</span>
         <span class="code-badge">${product.code || product.id}</span>
         <span class="status-badge ${statusClass}">${loc(product.status)}</span>
         ${product.layer ? `<span class="dossier-layer">${product.layer}</span>` : ''}
@@ -109,7 +109,7 @@ function createProductDossier(product, index) {
         }
 
         <div class="dossier-asset-actions">
-          <button type="button" class="btn btn-primary btn-sm" data-open-tab="docs">
+          <button type="button" class="btn btn-dark btn-sm" data-open-tab="docs">
             ${t('modal.tabDocs')} (${assets.docs.length})
           </button>
           <button type="button" class="btn btn-sm" data-open-tab="guides">
@@ -191,7 +191,7 @@ async function renderModalTabContent() {
       <div class="tag-row" style="margin-bottom:22px;">
         ${(activeProduct.tags || []).map((tag) => `<span class="tag-chip">${tag}</span>`).join('')}
       </div>
-      <a class="btn btn-primary" href="${activeProduct.repoUrl || 'https://github.com/HenAuto'}" target="_blank" rel="noopener noreferrer">
+      <a class="btn btn-dark" href="${activeProduct.repoUrl || 'https://github.com/HenAuto'}" target="_blank" rel="noopener noreferrer">
         ${t('modal.openRepo')}
       </a>
     `;
