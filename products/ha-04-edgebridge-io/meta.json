@@ -14,8 +14,8 @@
     "en": "EdgeBridge IO"
   },
   "tagline": {
-    "zh": "低延迟工业协议网关与边缘遥测桥接层",
-    "en": "Low-latency industrial protocol gateway and edge telemetry bridge"
+    "zh": "低延迟、可审计的赛博物理边缘遥测与安全隔离桥接层",
+    "en": "Low-latency, auditable cyber-physical edge telemetry and isolation bridge"
   },
   "summary": {
     "zh": "打通 OPC UA、Modbus 与 MQTT 等现场总线协议，提供点位映射、限速写保护、断网环形缓存与只读影子模式。",
@@ -40,14 +40,14 @@
     "Telemetry"
   ],
   "repoUrl": "https://github.com/HenAuto",
-  "layer": "L2 · INDUSTRIAL EDGE GATEWAY",
+  "layer": "L2 · CYBER-PHYSICAL EDGE GATEWAY",
   "challenge": {
-    "zh": "工厂 DCS/PLC 网络协议异构且严禁不受控的外部写入，普通 IT 脚本极易引发点位误写、周期抖动或网络中断导致遥测数据丢失。",
-    "en": "Plant DCS/PLC networks use heterogeneous buses and prohibit uncontrolled external writes; naive IT scripts risk tag corruption, jitter, and telemetry loss."
+    "zh": "能源与制造现场协议异构且对网络分区隔离有严苛要求，未经隔离的外部计算节点极易引发通信抖动、数据断链或越权指令风险。",
+    "en": "Energy and manufacturing sites use heterogeneous field protocols with strict zone isolation requirements where naive edge scripts risk jitter, data loss, or unauthorized writes."
   },
   "mechanism": {
-    "zh": "以轻量级确定性边缘进程对接 OPC UA / Modbus TCP / MQTT，默认以只读影子模式（Shadow Read-Only）运行；任何写点位必须显式配置白名单、上下限与单步最大步长，并具备本地环形落盘缓存。",
-    "en": "Lightweight deterministic edge daemon bridging OPC UA, Modbus TCP, and MQTT. Defaults to Shadow Read-Only mode with strict tag whitelists, slew clamps, and local ring-buffer persistence."
+    "zh": "遵循 IEC 62443 分区导管安全架构，支持 OPC UA（IEC 62541）、Modbus TCP 与 MQTT 毫秒级确定性采集，默认以零写入只读影子模式运行并内置本地环形落盘缓存。",
+    "en": "Aligned with IEC 62443 zone-conduit security, bridging OPC UA (IEC 62541), Modbus TCP, and MQTT in deterministic shadow read-only mode with local ring-buffer persistence."
   },
   "specs": [
     {

@@ -127,4 +127,36 @@ export function initHeaderNavigation() {
 
   initScrollSpy();
   initScrollReveal();
+  initScrollLitManifesto();
+  initIndustryTabs();
+}
+
+export function initScrollLitManifesto() {
+  const container = document.getElementById('scrollLitManifesto');
+  if (!container) return;
+  const segs = Array.from(container.querySelectorAll('.lit-seg'));
+  if (!segs.length) return;
+
+  const update = () => {
+    const rect = container.getBoundingClientRect();
+    const vh = window.innerHeight || 800;
+    const progress = Math.max(0, Math.min(1, (vh * 0.82 - rect.top) / (rect.height + vh * 0.35)));
+    const activeCount = Math.max(1, Math.ceil(progress * segs.length));
+    segs.forEach((seg, idx) => seg.classList.toggle('active', idx < activeCount));
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+}
+
+export function initIndustryTabs() {
+  const tabs = Array.from(document.querySelectorAll('.industry-tab'));
+  const panels = Array.from(document.querySelectorAll('.industry-panel'));
+  if (!tabs.length) return;
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.industry;
+      tabs.forEach((t) => t.classList.toggle('active', t === tab));
+      panels.forEach((p) => p.classList.toggle('active', p.dataset.industry === target));
+    });
+  });
 }

@@ -14,10 +14,10 @@ async function bootstrap() {
     btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
   });
 
+  applyLanguage();
   const catalog = await loadCatalog();
   initProjectsUI(catalog.products);
   initSimulator();
-  applyLanguage();
 }
 
 document.addEventListener('DOMContentLoaded', bootstrap);

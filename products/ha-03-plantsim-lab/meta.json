@@ -14,8 +14,8 @@
     "en": "PlantSim-Lab"
   },
   "tagline": {
-    "zh": "过程控制算法基准测试与数字沙盒环境",
-    "en": "Standardized process control benchmark and digital sandbox"
+    "zh": "覆盖智能电网、热工窑炉与锅炉燃烧的标准化数字孪生评测平台",
+    "en": "Standardized digital benchmark suite across smart grids, kilns, and boilers"
   },
   "summary": {
     "zh": "提供覆盖一阶惯性、大纯滞后、非线性反应釜（CSTR）及多变量耦合（MIMO）的标准测试场景，用于统一评估 PID、MPC 与智能体控制算法。",
@@ -40,14 +40,14 @@
     "MIMO"
   ],
   "repoUrl": "https://github.com/HenAuto",
-  "layer": "L4 · DIGITAL SANDBOX",
+  "layer": "L4 · CYBER-PHYSICAL BENCHMARK SANDBOX",
   "challenge": {
-    "zh": "新控制算法缺乏统一、可复现的工业对象基准测试环境，现场直接试错成本高、安全风险不可控，且不同算法间难以公平量化对比。",
-    "en": "New control algorithms lack reproducible industrial benchmarks; direct field trial carries unacceptable safety risks and prevents fair apples-to-apples evaluation."
+    "zh": "前沿多智能体与预测控制算法缺乏跨行业、可复现的高保真验证基准，直接在线验证存在运行风险，不同范式之间难以进行公平的多目标量化对比。",
+    "en": "Frontier multi-agent and predictive algorithms lack reproducible cross-domain benchmarks for safe pre-deployment validation and fair multi-objective scoring."
   },
   "mechanism": {
-    "zh": "内置一阶惯性、大纯滞后 FOPDT、非线性连续搅拌反应釜（CSTR）及 2×2 强耦合 MIMO 精馏塔对象，精确注入测量噪声、负载阶跃与执行器饱和死区，统一输出 IAE/ISE/超调量/阀门总变差指标。",
-    "en": "Provides reproducible First-Order, Dead-Time FOPDT, Nonlinear CSTR, and Coupled 2x2 MIMO benchmarks with sensor noise, load steps, actuator saturation, and standardized IAE/TV scoring."
+    "zh": "内置微网调频调压、陶瓷辊道窑多温区传热、工业锅炉炉膛燃烧与非线性反应釜等高保真动态对象，统一输出误差积分（IAE）、排放-能效 Pareto 前沿与执行机构总变差（TV）。",
+    "en": "Models microgrid Volt-VAR/frequency dynamics, multi-zone roller kiln heat transfer, boiler combustion, and nonlinear reactors with unified IAE, Pareto efficiency, and TV metrics."
   },
   "specs": [
     {

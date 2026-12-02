@@ -14,8 +14,8 @@
     "en": "HenAuto Agent Core"
   },
   "tagline": {
-    "zh": "面向连续工业过程控制的安全增强型智能体内核",
-    "en": "Safety-bounded autonomous agent runtime for continuous process control"
+    "zh": "面向复杂能源与流程系统的安全增强型自主决策内核",
+    "en": "Runtime-assured autonomous decision kernel for complex energy & process systems"
   },
   "summary": {
     "zh": "将大语言模型与控制工程约束结合，在严格安全包络与确定性联锁保护下，实现设定值优化、扰动抑制与闭环协同控制。",
@@ -40,14 +40,14 @@
     "PID"
   ],
   "repoUrl": "https://github.com/HenAuto",
-  "layer": "L4 · RUNTIME ENGINE",
+  "layer": "L4 · RUNTIME ASSURANCE ENGINE",
   "challenge": {
-    "zh": "连续工业装置在原料组分漂移、大幅负荷切换或放热非线性工况下，固定参数 PID 往往响应滞后或反复振荡，迫使操作员切回手动。",
-    "en": "Fixed-gain PID loops struggle under feedstock drift, large load swings, and nonlinear exothermic regimes, forcing manual operator intervention."
+    "zh": "在新能源高渗透配电网、多温区陶瓷烧成窑炉与变煤质工业锅炉中，系统呈现强非线性、多变量耦合与多时间尺度扰动，静态定参数策略极易性能退化。",
+    "en": "High-renewable grids, multi-zone ceramic kilns, and variable-fuel boilers exhibit strong nonlinearity and multi-scale coupling where fixed-gain policies degrade."
   },
   "mechanism": {
-    "zh": "以独立安全包络层包裹自适应前馈与动态阻尼策略，实时采集 SP/PV/MV 与扰动特征；所有控制输出强制经过幅值/速率硬限幅与 PLC 看门狗校验，异常毫秒级无扰切回基准 PID。",
-    "en": "Wraps adaptive feedforward and dynamic damping policies inside a deterministic safety envelope. Every MV action passes amplitude/slew-rate clamps and PLC watchdog checks with bumpless PID fallback."
+    "zh": "融合安全屏障函数（Barrier Functions）与运行时安全保障（RTA），在统一约束优化框架内动态协调多目标输出；所有动作均受幅值、速率与状态边界硬约束，异常毫秒级无扰衔接至基准策略。",
+    "en": "Combines Barrier Functions with Runtime Assurance (RTA) in a unified constrained optimization kernel; every action respects hard amplitude/rate bounds with bumpless fallback."
   },
   "specs": [
     {

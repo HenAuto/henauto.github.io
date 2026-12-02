@@ -4,24 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HenAuto — For Better Process Control</title>
-  <meta name="description" content="HenAuto — 面向连续工业过程控制的安全增强型智能体、回路自动整定与数字仿真平台。" />
-  <meta property="og:title" content="HenAuto — For Better Process Control" />
-  <meta property="og:description" content="Safety-bounded autonomous control agents, automated PID tuning, and reproducible plant simulation benchmarks." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://henauto.github.io/" />
+  <meta name="description" content="HenAuto — 面向智能电网、陶瓷流程工业与工业锅炉的安全自主决策与多尺度优化引擎。" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="stylesheet" href="assets/css/styles.css" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "HenAuto",
-    "url": "https://henauto.github.io/",
-    "email": "zhjin73@gmail.com",
-    "sameAs": ["https://github.com/HenAuto"],
-    "slogan": "For Better Process Control"
-  }
-  </script>
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -31,10 +16,10 @@
       <div class="brand-wrap">
         <a class="brand-link" href="#top" aria-label="HenAuto Home">
           <svg id="brandMarkSvg" class="brand-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect width="64" height="64" rx="8" fill="#FFFFFF" stroke="#DADCE0" stroke-width="2.5"/>
-            <path d="M16 18V46M16 32H34M34 18V46" stroke="#111318" stroke-width="5" stroke-linecap="square"/>
+            <rect width="64" height="64" rx="10" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="2.5"/>
+            <path d="M16 18V46M16 32H34M34 18V46" stroke="#0F1218" stroke-width="5" stroke-linecap="square"/>
             <path d="M40 36L46 22L52 36" stroke="#1A73E8" stroke-width="4.2" stroke-linecap="square"/>
-            <circle cx="46" cy="44" r="3.5" fill="#137333"/>
+            <circle cx="46" cy="44" r="3.5" fill="#12B76A"/>
           </svg>
           <span class="brand-name">HenAuto</span>
         </a>
@@ -43,8 +28,8 @@
 
       <nav class="site-nav" id="siteNav" aria-label="Primary Navigation">
         <a class="nav-link active" href="#top" data-i18n="nav.home">概览</a>
-        <a class="nav-link" href="#architecture" data-i18n="nav.arch">技术架构</a>
         <a class="nav-link" href="#products" data-i18n="nav.projects">产品目录</a>
+        <a class="nav-link" href="#architecture" data-i18n="nav.arch">技术架构</a>
         <a class="nav-link" href="#contact" data-i18n="nav.contact">联系我们</a>
       </nav>
 
@@ -60,41 +45,47 @@
   </header>
 
   <main>
-    <!-- 01. ANTIGRAVITY MONUMENTAL HERO + KINETIC VECTOR FIELD + LIVE SIMULATOR STAGE -->
     <section class="hero-section" id="top">
       <canvas id="heroFieldCanvas" aria-hidden="true"></canvas>
       <div class="container hero-inner">
-        <a class="announcement-pill" href="#products">
-          <span class="pill-tag">NEW</span>
-          <span data-i18n="hero.announce">HenAuto v2.0 · 确定性安全包络与产品资产全自动索引现已上线</span>
+        <a class="announce-pill" href="#industries">
+          <span class="announce-badge">NEW</span>
+          <span data-i18n="hero.announce">HenAuto v0.0 现已发布：面向智能电网、陶瓷热工与工业锅炉的安全自主决策架构</span>
           <span>→</span>
         </a>
 
-        <h1 class="hero-title" data-i18n="hero.title">面向工业过程控制的下一代智能控制架构</h1>
-        <p class="hero-subtitle" data-i18n="hero.subtitle">
-          HenAuto 专注于连续过程工业的闭环控制智能体、回路自动整定与高保真数字仿真，在确定性安全边界内提升控制品质。
+        <h1 class="hero-title">
+          <span class="hero-line" data-i18n="hero.title1">面向复杂物理系统的</span>
+          <span class="hero-line hero-line-accent" data-i18n="hero.title2">下一代自主决策与优化引擎</span>
+        </h1>
+        <p class="hero-sub" data-i18n="hero.subtitle">
+          HenAuto 聚焦智能电网、陶瓷流程工业与工业锅炉等高耦合赛博物理场景，以运行时安全保障（RTA）与多尺度滚动预测优化，实现能效、稳定与排放的协同演进。
         </p>
 
-        <div class="hero-actions">
-          <a class="btn btn-dark" href="#products" data-i18n="hero.ctaProjects">浏览产品与文档</a>
-          <a class="btn" href="#live-stage" data-i18n="hero.ctaSim">体验实时闭环仿真</a>
-          <a class="btn" href="#contact" data-i18n="hero.ctaContact">技术合作联系</a>
+        <div class="hero-cta-row">
+          <a class="btn btn-dark" href="#products" data-i18n="hero.ctaProjects">探索产品矩阵</a>
+          <a class="btn" href="#architecture" data-i18n="nav.arch">技术架构</a>
+          <a class="btn btn-ghost" href="#contact" data-i18n="hero.ctaContact">技术合作联系 →</a>
         </div>
 
-        <div class="stage-frame" id="live-stage" aria-label="Interactive Closed-Loop Control Simulator">
-          <div class="stage-topbar">
-            <div class="stage-title-group">
-              <span class="live-dot" aria-hidden="true"></span>
-              <span class="stage-title" data-i18n="sim.title">CLOSED-LOOP SIMULATOR // REAL-TIME HUD</span>
+        <div class="obsidian-stage" aria-label="Interactive Cyber-Physical Simulator">
+          <div class="obsidian-bar">
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="domain-tabs" role="group" aria-label="Physical Domain">
+                <button type="button" class="domain-tab active" data-domain="grid" data-i18n="sim.domainGrid">智能电网 · 频率协同</button>
+                <button type="button" class="domain-tab" data-domain="kiln" data-i18n="sim.domainKiln">陶瓷辊道窑 · 烧成温区</button>
+                <button type="button" class="domain-tab" data-domain="boiler" data-i18n="sim.domainBoiler">工业锅炉 · 汽压与燃烧</button>
+              </div>
             </div>
             <div class="stage-controls">
-              <div class="mode-switch" role="group" aria-label="Controller Mode">
+              <div class="mode-pill" role="group" aria-label="Controller Mode">
                 <button type="button" class="mode-btn active" data-mode="agent">AGENT</button>
-                <button type="button" class="mode-btn" data-mode="pid">PID</button>
+                <button type="button" class="mode-btn" data-mode="pid">BASELINE</button>
               </div>
-              <button type="button" class="btn btn-sm" id="stepSpBtn" data-i18n="sim.stepSp">阶跃设定值</button>
-              <button type="button" class="btn btn-sm" id="disturbBtn" data-i18n="sim.disturb">注入扰动</button>
-              <button type="button" class="btn btn-sm" id="resetSimBtn" data-i18n="sim.reset">重置</button>
+              <button type="button" class="obs-btn" id="stepSpBtn" data-i18n="sim.stepSp">目标阶跃</button>
+              <button type="button" class="obs-btn" id="disturbBtn" data-i18n="sim.disturb">注入工况扰动</button>
+              <button type="button" class="obs-btn" id="resetSimBtn" data-i18n="sim.reset">重置</button>
             </div>
           </div>
 
@@ -102,217 +93,299 @@
             <canvas id="controlCanvas"></canvas>
           </div>
 
-          <div class="stage-footer">
-            <div class="stage-legend">
-              <span class="legend-item">
-                <span class="legend-swatch" style="background:#5f6368;"></span>
-                <span data-i18n="sim.legendSp">设定值 SP</span>
-              </span>
-              <span class="legend-item">
-                <span class="legend-swatch" style="background:#1a73e8;"></span>
-                <span data-i18n="sim.legendPv">过程变量 PV</span>
-              </span>
-              <span class="legend-item">
-                <span class="legend-swatch" style="background:#e37400;"></span>
-                <span data-i18n="sim.legendMv">控制输出 MV</span>
-              </span>
+          <div class="obsidian-foot">
+            <div class="obs-legend">
+              <span class="leg-item"><span class="leg-line" style="background:#8c95a6;"></span><span data-i18n="sim.legendSp">参考轨迹 SP</span></span>
+              <span class="leg-item"><span class="leg-line" style="background:#4f9cf9;"></span><span data-i18n="sim.legendPv">系统状态 PV</span></span>
+              <span class="leg-item"><span class="leg-line" style="background:#f79009;"></span><span data-i18n="sim.legendMv">决策输出 MV</span></span>
+              <span class="leg-item"><span class="leg-line" style="background:rgba(26,115,232,0.55);height:8px;"></span><span data-i18n="sim.legendClamp">安全屏障 ±6%</span></span>
             </div>
-            <div class="stage-telemetry">
-              <div class="tele-cell">
-                <span class="tele-label" data-i18n="sim.teleMode">控制模式</span>
-                <span class="tele-val" id="teleMode">AGENT</span>
-              </div>
-              <div class="tele-cell">
-                <span class="tele-label" data-i18n="sim.teleErr">实时偏差 |e|</span>
-                <span class="tele-val" id="teleErr">0.000</span>
-              </div>
-              <div class="tele-cell">
-                <span class="tele-label" data-i18n="sim.teleOver">峰值超调</span>
-                <span class="tele-val" id="teleOver">0.0%</span>
-              </div>
-              <div class="tele-cell">
-                <span class="tele-label" data-i18n="sim.teleIae">累计误差 IAE</span>
-                <span class="tele-val" id="teleIae">0.00</span>
-              </div>
+            <div class="obs-telemetry">
+              <div class="tele-cell"><span class="tele-label" data-i18n="sim.teleMode">策略引擎</span><span class="tele-val" id="teleMode">RTA-AGENT</span></div>
+              <div class="tele-cell"><span class="tele-label" data-i18n="sim.telePv">实时状态</span><span class="tele-val" id="telePv">50.00 Hz</span></div>
+              <div class="tele-cell"><span class="tele-label" data-i18n="sim.teleOver">峰值超调</span><span class="tele-val" id="teleOver">0.0%</span></div>
+              <div class="tele-cell"><span class="tele-label" data-i18n="sim.teleIae">积分误差 IAE</span><span class="tele-val" id="teleIae">0.00</span></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 02. EDITORIAL MANIFESTO & THREE FIELD BOTTLENECKS -->
-    <section class="section reveal">
+    <section class="manifesto-section">
       <div class="container">
-        <span class="section-kicker" data-i18n="prob.kicker">WHY PROCESS CONTROL NEEDS AN UPGRADE</span>
-        <p class="manifesto-quote">
-          <span data-i18n="manifesto.lead">HenAuto 是面向连续过程工业的安全智能控制平台，</span><span class="muted-phrase" data-i18n="manifesto.muted">让现场自控工程师在确定性安全边界内，用自适应智能体接管高频扰动与非线性工况。</span>
+        <span class="kicker" data-i18n="manifesto.kicker">CYBER-PHYSICAL INTELLIGENCE</span>
+        <p class="scroll-lit-text" id="scrollLitManifesto">
+          <span class="lit-seg active" data-i18n="manifesto.s1">从高比例新能源配电网，到上千摄氏度的陶瓷辊道窑与多变量工业锅炉，</span>
+          <span class="lit-seg" data-i18n="manifesto.s2">复杂物理系统的动态边界始终处于演变之中。</span>
+          <span class="lit-seg" data-i18n="manifesto.s3">HenAuto 将安全屏障约束、AI 软测量与多尺度滚动预测优化融为一体，</span>
+          <span class="lit-seg" data-i18n="manifesto.s4">在不改变既有独立安全联锁的前提下，通过只读影子审计与无扰动状态衔接，</span>
+          <span class="lit-seg" data-i18n="manifesto.s5">让前沿智能决策安全、可量化、可审计地融入真实能源与流程工业。</span>
         </p>
+      </div>
+    </section>
 
-        <div class="bento-3">
-          <article class="bento-card">
-            <span class="bento-index">BOTTLENECK // 01</span>
-            <h3 data-i18n="prob.c1Title">01 · 工况漂移与非线性失效</h3>
-            <p data-i18n="prob.c1Desc">传统单回路 PID 参数在调试后长期固定。一旦原料配比波动、催化剂老化或生产负荷大幅切换，过程增益与滞后时间随之改变，回路极易陷入持续振荡或严重迟缓。</p>
-            <div class="bento-foot" data-i18n="prob.c1Foot">RESULT // 操作员被迫切回「手动」高频值守</div>
-          </article>
-          <article class="bento-card">
-            <span class="bento-index">BOTTLENECK // 02</span>
-            <h3 data-i18n="prob.c2Title">02 · 人工整定规模化困难</h3>
-            <p data-i18n="prob.c2Desc">一座现代化流程工厂往往运行数百乃至上千个控制回路。依赖资深自控工程师逐个做阶跃试验、记录曲线并经验试凑，既耗时又难以保障整定一致性与鲁棒裕度。</p>
-            <div class="bento-foot" data-i18n="prob.c2Foot">RESULT // 大量回路长期处于亚健康运行</div>
-          </article>
-          <article class="bento-card">
-            <span class="bento-index">BOTTLENECK // 03</span>
-            <h3 data-i18n="prob.c3Title">03 · 先进算法与现场安全的鸿沟</h3>
-            <p data-i18n="prob.c3Desc">经典 MPC 建模昂贵且维护重，而纯黑盒 AI 算法缺乏确定性边界，无法满足工业现场对 SIS/ESD 联锁优先级、输出限幅与故障毫秒级回退的严苛合规要求。</p>
-            <div class="bento-foot" data-i18n="prob.c3Foot">RESULT // 实验室算法难以安全落地生产装置</div>
-          </article>
+    <section class="scrolly-section" id="products">
+      <div class="container">
+        <div class="scrolly-header">
+          <div>
+            <span class="kicker" data-i18n="projects.kicker">PRODUCT SUITE</span>
+            <h2 class="sec-title" data-i18n="projects.title">全栈技术产品矩阵</h2>
+            <p class="sec-lead" data-i18n="projects.desc">向下滚动逐项浏览核心组件的科学问题、算法机理、技术规格与实测曲线，右侧视图随章节联动，一键查阅完整技术陈述与 PDF 工程指南。</p>
+          </div>
+          <div class="filter-bar">
+            <div class="filter-pills" role="group" aria-label="Category Filter">
+              <button type="button" class="filter-btn active" data-category="all" data-i18n="projects.filterAll">全部</button>
+              <button type="button" class="filter-btn" data-category="control" data-i18n="projects.filterControl">决策与辨识</button>
+              <button type="button" class="filter-btn" data-category="simulation" data-i18n="projects.filterSim">数字孪生基准</button>
+              <button type="button" class="filter-btn" data-category="edge" data-i18n="projects.filterEdge">边缘遥测</button>
+            </div>
+            <input type="search" id="projectSearch" class="search-pill" data-i18n-placeholder="projects.searchPlaceholder" placeholder="搜索产品代号、名称或技术标签..." aria-label="Search Products" />
+          </div>
+        </div>
+
+        <div class="scrolly-layout">
+          <div class="scrolly-steps" id="projectsGrid"></div>
+
+          <aside class="scrolly-stage-col" aria-label="Active Product Visual Stage">
+            <div class="pinned-stage">
+              <div class="pinned-stage-head">
+                <span class="pinned-stage-title" id="pinnedStageTitle">HA-01 · HenAuto Agent Core</span>
+                <span class="pinned-stage-layer" id="pinnedStageLayer">L4 · RUNTIME ASSURANCE ENGINE</span>
+              </div>
+              <div class="pinned-chart-wrap" id="pinnedChartWrap"></div>
+              <div class="pinned-stage-foot">
+                <div class="asset-badges" id="pinnedAssetBadges"></div>
+                <a class="mono" style="font-size:0.74rem;color:var(--blue);" href="https://github.com/HenAuto" target="_blank" rel="noopener noreferrer">GitHub →</a>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- 03. FOUR-LAYER DETERMINISTIC ARCHITECTURE & 3-STAGE FIELD COMMISSIONING -->
-    <section class="section section-subtle reveal" id="architecture">
+    <section class="section section-soft" id="architecture">
       <div class="container">
-        <span class="section-kicker" data-i18n="arch.kicker">SYSTEM TOPOLOGY &amp; SAFETY BOUNDARY</span>
-        <h2 class="section-title" data-i18n="arch.title">四层工业控制拓扑与三阶段投运规范</h2>
-        <p class="section-lead" data-i18n="arch.desc">严格区分现场确定性安全层与上层智能体决策层，确保任何算法升级均可验证、可限幅、可秒级回退。</p>
+        <span class="kicker" data-i18n="arch.kicker">ARCHITECTURE &amp; RUNTIME ASSURANCE</span>
+        <h2 class="sec-title" data-i18n="arch.title">四层确定性架构与三阶段现场演进</h2>
+        <p class="sec-lead" data-i18n="arch.desc">遵循 IEC 61511 功能安全独立性与 IEC 62443 分区隔离准则，以运行时安全保障（RTA）护航每一次在线策略更新。</p>
 
-        <div class="arch-card">
+        <div class="arch-stage">
           <div class="arch-svg-wrap">
-            <svg viewBox="0 0 1080 210" width="100%" style="min-width:760px;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HenAuto 4-Layer Industrial Control Architecture">
+            <svg viewBox="0 0 1080 200" width="100%" style="min-width:740px;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HenAuto 4-Layer Cyber-Physical Architecture">
               <defs>
-                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#5F6368"/>
-                </marker>
-                <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1A73E8"/>
-                </marker>
+                <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1A73E8"/></marker>
+                <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#8C95A6"/></marker>
               </defs>
+              <rect x="8" y="20" width="220" height="160" rx="16" fill="#F6F7F9" stroke="#EAECF0" stroke-width="1.5"/>
+              <text x="26" y="48" font-family="monospace" font-size="11" font-weight="700" fill="#8C95A6">L1 · PHYSICAL ASSETS</text>
+              <text x="26" y="78" font-family="sans-serif" font-size="14" font-weight="700" fill="#0F1218">Grid · Kiln · Boiler</text>
+              <text x="26" y="106" font-family="monospace" font-size="11" fill="#475467">• Multi-Scale Sensors</text>
+              <text x="26" y="128" font-family="monospace" font-size="11" fill="#475467">• Independent Safety Layer</text>
+              <text x="26" y="150" font-family="monospace" font-size="11" fill="#12B76A" font-weight="700">• IEC 61511 Priority</text>
 
-              <rect x="12" y="24" width="218" height="162" rx="12" fill="#F5F7FA" stroke="#DADCE0" stroke-width="1.5"/>
-              <text x="28" y="50" font-family="monospace" font-size="11" font-weight="700" fill="#767C87">L1 // FIELD &amp; PLANT</text>
-              <text x="28" y="80" font-family="sans-serif" font-size="14" font-weight="700" fill="#111318">DCS / PLC / Valves</text>
-              <text x="28" y="106" font-family="monospace" font-size="11" fill="#4B5058">• Live Sensors (PV / SP)</text>
-              <text x="28" y="128" font-family="monospace" font-size="11" fill="#4B5058">• SIS / ESD Interlocks</text>
-              <text x="28" y="150" font-family="monospace" font-size="11" fill="#137333" font-weight="700">• Highest Safety Priority</text>
+              <line x1="228" y1="84" x2="276" y2="84" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arrB)"/>
+              <line x1="276" y1="124" x2="228" y2="124" stroke="#8C95A6" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrG)"/>
 
-              <line x1="230" y1="88" x2="276" y2="88" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
-              <line x1="276" y1="128" x2="230" y2="128" stroke="#5F6368" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+              <rect x="280" y="20" width="220" height="160" rx="16" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.5"/>
+              <text x="298" y="48" font-family="monospace" font-size="11" font-weight="700" fill="#1A73E8">L2 · EDGE TELEMETRY</text>
+              <text x="298" y="78" font-family="sans-serif" font-size="14" font-weight="700" fill="#0F1218">EdgeBridge IO</text>
+              <text x="298" y="106" font-family="monospace" font-size="11" fill="#475467">• OPC UA (IEC 62541)</text>
+              <text x="298" y="128" font-family="monospace" font-size="11" fill="#475467">• Shadow Read-Only Mode</text>
+              <text x="298" y="150" font-family="monospace" font-size="11" fill="#475467">• IEC 62443 Isolation</text>
 
-              <rect x="280" y="24" width="218" height="162" rx="12" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.5"/>
-              <text x="296" y="50" font-family="monospace" font-size="11" font-weight="700" fill="#1A73E8">L2 // HA-04 EDGEBRIDGE</text>
-              <text x="296" y="80" font-family="sans-serif" font-size="14" font-weight="700" fill="#111318">Protocol Gateway</text>
-              <text x="296" y="106" font-family="monospace" font-size="11" fill="#4B5058">• OPC UA / Modbus / MQTT</text>
-              <text x="296" y="128" font-family="monospace" font-size="11" fill="#4B5058">• Read-Only Shadow Mode</text>
-              <text x="296" y="150" font-family="monospace" font-size="11" fill="#4B5058">• Local Ring-Buffer Log</text>
+              <line x1="500" y1="84" x2="548" y2="84" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arrB)"/>
+              <line x1="548" y1="124" x2="500" y2="124" stroke="#8C95A6" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrG)"/>
 
-              <line x1="498" y1="88" x2="544" y2="88" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
-              <line x1="544" y1="128" x2="498" y2="128" stroke="#5F6368" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+              <rect x="552" y="20" width="224" height="160" rx="16" fill="#FEF7E0" stroke="#F79009" stroke-width="1.5"/>
+              <text x="570" y="48" font-family="monospace" font-size="11" font-weight="700" fill="#B06000">L3 · RUNTIME ASSURANCE</text>
+              <text x="570" y="78" font-family="sans-serif" font-size="14" font-weight="700" fill="#0F1218">Safety Barrier Guard</text>
+              <text x="570" y="106" font-family="monospace" font-size="11" fill="#475467">• Barrier &amp; Slew Constraints</text>
+              <text x="570" y="128" font-family="monospace" font-size="11" fill="#475467">• Sub-Second Watchdog</text>
+              <text x="570" y="150" font-family="monospace" font-size="11" fill="#B06000" font-weight="700">• Bumpless State Fallback</text>
 
-              <rect x="548" y="24" width="224" height="162" rx="12" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6"/>
-              <text x="564" y="50" font-family="monospace" font-size="11" font-weight="700" fill="#B06000">L3 // SAFETY GUARD</text>
-              <text x="564" y="80" font-family="sans-serif" font-size="14" font-weight="700" fill="#111318">Deterministic Clamp</text>
-              <text x="564" y="106" font-family="monospace" font-size="11" fill="#4B5058">• Amplitude &amp; Slew Limits</text>
-              <text x="564" y="128" font-family="monospace" font-size="11" fill="#4B5058">• Watchdog Heartbeat</text>
-              <text x="564" y="150" font-family="monospace" font-size="11" fill="#B06000" font-weight="700">• Bumpless PID Fallback</text>
+              <line x1="776" y1="84" x2="824" y2="84" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arrB)"/>
+              <line x1="824" y1="124" x2="776" y2="124" stroke="#8C95A6" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrG)"/>
 
-              <line x1="772" y1="88" x2="818" y2="88" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
-              <line x1="818" y1="128" x2="772" y2="128" stroke="#5F6368" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
-
-              <rect x="822" y="24" width="246" height="162" rx="12" fill="#111318"/>
-              <text x="838" y="50" font-family="monospace" font-size="11" font-weight="700" fill="#8AB4F8">L4 // HA-01 · HA-02 · HA-03</text>
-              <text x="838" y="80" font-family="sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Agent Core &amp; Sandbox</text>
-              <text x="838" y="106" font-family="monospace" font-size="11" fill="#BDC1C6">• Adaptive Policy (HA-01)</text>
-              <text x="838" y="128" font-family="monospace" font-size="11" fill="#BDC1C6">• Auto-Tuning ID (HA-02)</text>
-              <text x="838" y="150" font-family="monospace" font-size="11" fill="#8AB4F8" font-weight="700">• PlantSim Verify (HA-03)</text>
+              <rect x="828" y="20" width="244" height="160" rx="16" fill="#0D1016"/>
+              <text x="846" y="48" font-family="monospace" font-size="11" font-weight="700" fill="#8AB4F8">L4 · DECISION &amp; TWIN</text>
+              <text x="846" y="78" font-family="sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">HA-01 · HA-02 · HA-03</text>
+              <text x="846" y="106" font-family="monospace" font-size="11" fill="#A4ACB9">• Safe RL / Rolling MPC</text>
+              <text x="846" y="128" font-family="monospace" font-size="11" fill="#A4ACB9">• AI Soft Sensing &amp; ID</text>
+              <text x="846" y="150" font-family="monospace" font-size="11" fill="#8AB4F8" font-weight="700">• Pareto Optimization</text>
             </svg>
           </div>
 
-          <div class="stages-row">
-            <div class="stage-box">
-              <div class="stage-head">
-                <span class="stage-pill">STAGE 01</span>
-                <span class="stage-time">DAY 1 – WEEK 1</span>
-              </div>
-              <h4 data-i18n="arch.s1Title">阶段 01 · 只读影子审计</h4>
-              <p data-i18n="arch.s1Desc">通过 EdgeBridge IO 只读接入现场 PV/SP/MV，连续记录 72 小时以上策略建议与基准 PID 差异，零写入风险。</p>
-              <ul class="stage-list">
-                <li>确认 OPC UA / Modbus 只读点位清单</li>
-                <li>采集历史趋势与典型负荷扰动基线</li>
-                <li>输出离线对比收益与风险审计报告</li>
+          <div class="comm-grid">
+            <div class="comm-step">
+              <span class="comm-step-num">STAGE 01 · DAY 1 – WEEK 1</span>
+              <h4 data-i18n="arch.s1Title">只读影子审计</h4>
+              <p data-i18n="arch.s1Desc">以零写入只读方式接入实时状态流持续运行 72 小时以上，离线量化对比智能体决策与基准策略的能效及稳定性差异。</p>
+              <ul>
+                <li data-i18n="arch.s1c1">核对 OPC UA / Modbus 遥测语义与采样同步精度</li>
+                <li data-i18n="arch.s1c2">建立历史工况扰动基线与执行机构总变差（TV）档案</li>
               </ul>
             </div>
-            <div class="stage-box">
-              <div class="stage-head">
-                <span class="stage-pill">STAGE 02</span>
-                <span class="stage-time">WEEK 2</span>
-              </div>
-              <h4 data-i18n="arch.s2Title">阶段 02 · 数字沙盒回归</h4>
-              <p data-i18n="arch.s2Desc">在 PlantSim-Lab 导入现场辨识的 FOPDT/非线性模型，注入极端扰动与传感器噪声验证安全边界。</p>
-              <ul class="stage-list">
-                <li>LoopTune 辨识对象模型与拟合度核验</li>
-                <li>测试传感器断线与执行器饱和降级</li>
-                <li>锁定幅值限幅与最大单步变化率参数</li>
+            <div class="comm-step">
+              <span class="comm-step-num">STAGE 02 · WEEK 2</span>
+              <h4 data-i18n="arch.s2Title">数字孪生回归</h4>
+              <p data-i18n="arch.s2Desc">在 PlantSim-Lab 导入在线辨识的动态机理/数据混合模型，注入极端负载阶跃与传感器漂移，遍历验证安全屏障边界。</p>
+              <ul>
+                <li data-i18n="arch.s2c1">校核灵敏度峰值 Ms ≤ 1.6 与多目标 Pareto 前沿收敛性</li>
+                <li data-i18n="arch.s2c2">验证通信中断与异常观测下的毫秒级无扰降级路径</li>
               </ul>
             </div>
-            <div class="stage-box">
-              <div class="stage-head">
-                <span class="stage-pill">STAGE 03</span>
-                <span class="stage-time">WEEK 3+</span>
-              </div>
-              <h4 data-i18n="arch.s3Title">阶段 03 · 限幅闭环投运</h4>
-              <p data-i18n="arch.s3Desc">启用幅值与变化率硬限幅，配合 PLC 看门狗心跳与无扰切换机制，安全接管高频扰动工况。</p>
-              <ul class="stage-list">
-                <li>中控室操作员一键切换 / 一键回退 PID</li>
-                <li>周期性自动导出 IAE 与阀门磨损统计</li>
-                <li>持续归档 MD / PDF / 图表至资产库</li>
+            <div class="comm-step">
+              <span class="comm-step-num">STAGE 03 · WEEK 3+</span>
+              <h4 data-i18n="arch.s3Title">安全包络在线协同</h4>
+              <p data-i18n="arch.s3Desc">启用幅值与变化率硬屏障约束，运行值守人员始终持有最高优先级的一键接管与无扰回退权限。</p>
+              <ul>
+                <li data-i18n="arch.s3c1">亚秒级看门狗心跳持续监测在线策略健康度</li>
+                <li data-i18n="arch.s3c2">持续沉淀能效提升、排放压降与稳态精度评估报告</li>
               </ul>
             </div>
           </div>
         </div>
 
-        <!-- Engineering Benchmark Matrix -->
-        <div class="matrix-wrap">
-          <table class="matrix-table">
+        <!-- Flagship Interactive Industry Spotlight (Smart Grid / Ceramic Kiln / Industrial Boiler / Chemical & Water) -->
+        <div id="industries" style="margin-top:88px;">
+          <span class="kicker" data-i18n="ind.kicker">FLAGSHIP DOMAIN APPLICATIONS</span>
+          <h2 class="sec-title" data-i18n="ind.title">重点行业前沿应用矩阵</h2>
+          <p class="sec-lead" data-i18n="ind.desc">深耕智能电网、陶瓷流程工业与工业锅炉三大高耗能/高耦合核心赛道，同时兼容化工与水处理等连续流程场景。</p>
+
+          <div class="industry-tabs" role="tablist" aria-label="Industry Domains">
+            <button type="button" class="industry-tab active" data-industry="grid" data-i18n="ind.tabGrid">智能电网</button>
+            <button type="button" class="industry-tab" data-industry="kiln" data-i18n="ind.tabKiln">陶瓷流程工业</button>
+            <button type="button" class="industry-tab" data-industry="boiler" data-i18n="ind.tabBoiler">工业锅炉</button>
+            <button type="button" class="industry-tab" data-industry="process" data-i18n="ind.tabProcess">化工与水处理</button>
+          </div>
+
+          <div class="industry-stage">
+            <!-- Panel 1: Smart Grid -->
+            <div class="industry-panel active" data-industry="grid">
+              <div>
+                <span class="ind-kicker" data-i18n="ind.gridKicker">SMART GRID · MULTI-AGENT &amp; SAFE RL</span>
+                <h3 class="ind-title" data-i18n="ind.gridTitle">高比例新能源配电网：多智能体电压频率协同与安全强化学习</h3>
+                <p class="ind-desc" data-i18n="ind.gridDesc">针对分布式光伏、风电与储能（DER）高渗透引发的弱电网电压越限、频率波动与双向潮流不确定性，采用集中训练-分散执行（CTDE）多智能体架构与安全屏障函数（Barrier Functions），实现局部量测驱动的快速有功/无功联合优化。</p>
+                <ul class="ind-points">
+                  <li data-i18n="ind.gridP1">基于 Dec-POMDP 与 CTDE 范式，各逆变器与储能节点在通信受限条件下仍可独立执行协同策略。</li>
+                  <li data-i18n="ind.gridP2">引入自适应安全屏障惩罚与运行时安全保障（RTA），在越限区加速电压恢复，在安全区最小化网损与无功动作。</li>
+                  <li data-i18n="ind.gridP3">贯通秒级一次调频与分钟级经济调度多时间尺度，显著提升新能源消纳率与电网暂态鲁棒性。</li>
+                </ul>
+              </div>
+              <div class="ind-spec-card">
+                <div class="ind-spec-head">SYSTEM SPECIFICATION</div>
+                <div class="ind-spec-row"><span data-i18n="ind.gridS1K">核心理论框架</span><span data-i18n="ind.gridS1V">CTDE Multi-Agent · Safe RL · RTA</span></div>
+                <div class="ind-spec-row"><span data-i18n="ind.gridS2K">关键耦合变量</span><span data-i18n="ind.gridS2V">Bus Voltage · Frequency · P/Q · SoC</span></div>
+                <div class="ind-spec-row"><span data-i18n="ind.gridS3K">优化目标函数</span><span data-i18n="ind.gridS3V">Voltage Compliance + Loss Minimization</span></div>
+                <div class="ind-spec-row"><span data-i18n="ind.gridS4K">安全边界约束</span><span data-i18n="ind.gridS4V">Barrier Functions + Droop Fallback</span></div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Ceramic Process Industry -->
+            <div class="industry-panel" data-industry="kiln">
+              <div>
+                <span class="ind-kicker" data-i18n="ind.kilnKicker">CERAMIC PROCESS · THERMAL FIELD &amp; SOFT SENSING</span>
+                <h3 class="ind-title" data-i18n="ind.kilnTitle">陶瓷流程工业：辊道窑多温区烧成热工协同与 AI 软测量降耗</h3>
+                <p class="ind-desc" data-i18n="ind.kilnDesc">针对百米级陶瓷辊道窑预热带、高温烧成带与急冷带之间强热流耦合、砖坯规格切换滞后以及高温氧含量传感器易漂移等行业难题，构建多温区热工预测模型与 AI 软测量系统，实现精密烧成曲线追踪与天然气单耗压降。</p>
+                <ul class="ind-points">
+                  <li data-i18n="ind.kilnP1">通过 AI 软测量实时推断窑内气氛氧含量与坯体烧结状态，消除离线质检滞后与恶劣工况传感器漂移影响。</li>
+                  <li data-i18n="ind.kilnP2">多温区前馈-反馈协同解耦，精确维持 1000°C–1250°C 烧成温区均匀性，降低变形、色差与开裂缺陷率。</li>
+                  <li data-i18n="ind.kilnP3">动态寻优各烧嘴空燃比与排烟余热回收风量，在保障烧成品质前提下持续压降过剩空气系数与燃料消耗。</li>
+                </ul>
+              </div>
+              <div class="ind-spec-card">
+                <div class="ind-spec-head">SYSTEM SPECIFICATION</div>
+                <div class="ind-spec-row"><span data-i18n="ind.kilnS1K">核心理论框架</span><span data-i18n="ind.kilnS1V">Multi-Zone Thermal MPC · AI Soft Sensor</span></div>
+                <div class="ind-spec-row"><span data-i18n="ind.kilnS2K">关键耦合变量</span><span data-i18n="ind.kilnS2V">Zone Temp · Kiln O₂ · Draft · Belt Speed</span></div>
+                <div class="ind-spec-row"><span data-i18n="ind.kilnS3K">优化目标函数</span><span data-i18n="ind.kilnS3V">Firing Curve Precision + Fuel Saving</span></div>
+                <div class="ind-spec-row"><span data-i18n="ind.kilnS4K">安全边界约束</span><span data-i18n="ind.kilnS4V">Thermal Gradient &amp; Refractory Bounds</span></div>
+              </div>
+            </div>
+
+            <!-- Panel 3: Industrial Boilers -->
+            <div class="industry-panel" data-industry="boiler">
+              <div>
+                <span class="ind-kicker" data-i18n="ind.boilerKicker">INDUSTRIAL BOILER · COMBUSTION &amp; PARETO OPTIMIZATION</span>
+                <h3 class="ind-title" data-i18n="ind.boilerTitle">工业锅炉：炉膛温度场多尺度滚动预测与能效-NOx 在线 Pareto 寻优</h3>
+                <p class="ind-desc" data-i18n="ind.boilerDesc">面向煤质/燃料热值波动、下游蒸汽负荷剧烈阶跃以及热效率与氮氧化物（NOx）排放相互制约的强耦合燃烧过程，采用多尺度滚动预测优化与实时烟气闭环分析，在每个决策周期动态逼近热效率与超低排放的在线 Pareto 最优前沿。</p>
+                <ul class="ind-points">
+                  <li data-i18n="ind.boilerP1">以多尺度序列预测模型捕捉炉膛温度场与蒸汽母管压力非线性动态，大幅压缩变负荷工况下的温度与汽压波动。</li>
+                  <li data-i18n="ind.boilerP2">实时烟气氧量与化学计量空燃比动态配风，同时抑制过剩空气排烟热损失与不完全燃烧 CO 生成。</li>
+                  <li data-i18n="ind.boilerP3">在线滚动重构热效率与炉膛出口 NOx 浓度的多目标 Pareto 前沿，兼顾环保合规边界与综合燃料经济性。</li>
+                </ul>
+              </div>
+              <div class="ind-spec-card">
+                <div class="ind-spec-head">SYSTEM SPECIFICATION</div>
+                <div class="ind-spec-row"><span data-i18n="ind.boilerS1K">核心理论框架</span><span data-i18n="ind.boilerS1V">Multi-Scale Rolling MPC · Online Pareto</span></div>
+                <div class="ind-spec-row"><span data-i18n="ind.boilerS2K">关键耦合变量</span><span data-i18n="ind.boilerS2V">Furnace Temp · Steam P/T · O₂ · NOx</span></div>
+                <div class="ind-spec-row"><span data-i18n="ind.boilerS3K">优化目标函数</span><span data-i18n="ind.boilerS3V">Max Thermal Efficiency + Min C_NOx</span></div>
+                <div class="ind-spec-row"><span data-i18n="ind.boilerS4K">安全边界约束</span><span data-i18n="ind.boilerS4V">Drum Level · Pressure · Flame Safety</span></div>
+              </div>
+            </div>
+
+            <!-- Panel 4: Retained Chemical & Water Process -->
+            <div class="industry-panel" data-industry="process">
+              <div>
+                <span class="ind-kicker" data-i18n="ind.procKicker">CONTINUOUS PROCESS · CHEMICAL &amp; WATER</span>
+                <h3 class="ind-title" data-i18n="ind.procTitle">扩展连续流程场景：非线性放热反应釜与大纯滞后水处理加药</h3>
+                <p class="ind-desc" data-i18n="ind.procDesc">在精细化工连续搅拌反应釜（CSTR）与市政/工业水处理长管道连续加药回路中，统一复用在线辨识、SIMC 鲁棒综合与安全屏障包络，解决强非线性增益漂移与大纯滞后引发的周期性振荡。</p>
+                <ul class="ind-points">
+                  <li data-i18n="ind.procP1">化工 CSTR 放热反应：前馈扰动抑制与安全包络限幅，有效压低批次切换温度峰值超调。</li>
+                  <li data-i18n="ind.procP2">水处理大滞后加药：自动辨识传输延迟时间常数 θ 并引入改进 SIMC 微分补偿（Td = θ/3），消除过量加药振荡。</li>
+                  <li data-i18n="ind.procP3">全流程统一输出 IAE、调节时间与执行机构总变差（TV），实现跨装置可复现的工程验收体系。</li>
+                </ul>
+              </div>
+              <div class="ind-spec-card">
+                <div class="ind-spec-head">SYSTEM SPECIFICATION</div>
+                <div class="ind-spec-row"><span data-i18n="ind.procS1K">核心理论框架</span><span data-i18n="ind.procS1V">FOPDT / CSTR Dynamics · Improved SIMC</span></div>
+                <div class="ind-spec-row"><span data-i18n="ind.procS2K">关键耦合变量</span><span data-i18n="ind.procS2V">Reactor Temp · Concentration · Dosing Flow</span></div>
+                <div class="ind-spec-row"><span data-i18n="ind.procS3K">优化目标函数</span><span data-i18n="ind.procS3V">IAE Minimization + Smooth Actuation (TV)</span></div>
+                <div class="ind-spec-row"><span data-i18n="ind.procS4K">安全边界约束</span><span data-i18n="ind.procS4V">IEC 61511 Independent SIS Interlocks</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cmp-wrap">
+          <table class="cmp-table">
             <thead>
               <tr>
-                <th data-i18n="cmp.colDim">工程维度</th>
-                <th data-i18n="cmp.colPid">传统人工 PID</th>
-                <th data-i18n="cmp.colMpc">经典工业 MPC</th>
-                <th class="col-ha" data-i18n="cmp.colHa">HenAuto 安全智能体</th>
+                <th data-i18n="cmp.colDim">技术维度</th>
+                <th data-i18n="cmp.colPid">静态定参数策略</th>
+                <th data-i18n="cmp.colMpc">传统线性预测控制</th>
+                <th class="ha-col" data-i18n="cmp.colHa">HenAuto 运行时安全智能体</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong data-i18n="cmp.r1Dim">建模与整定成本</strong></td>
-                <td data-i18n="cmp.r1Pid">依赖人工试凑，回路多时维护重</td>
-                <td data-i18n="cmp.r1Mpc">高昂的机理/阶跃矩阵建模周期</td>
-                <td class="col-ha" data-i18n="cmp.r1Ha">LoopTune 自动辨识 + 鲁棒整定</td>
+                <td><strong data-i18n="cmp.r1Dim">辨识与建模成本</strong></td>
+                <td data-i18n="cmp.r1Pid">依赖人工经验试凑，难以规模化</td>
+                <td data-i18n="cmp.r1Mpc">机理或阶跃矩阵辨识周期长、维护成本高</td>
+                <td class="ha-col" data-i18n="cmp.r1Ha">在线工况辨识与 SIMC 鲁棒参数综合</td>
               </tr>
               <tr>
-                <td><strong data-i18n="cmp.r2Dim">非线性与负荷扰动适应</strong></td>
-                <td data-i18n="cmp.r2Pid">固定增益，工况偏移易振荡</td>
-                <td data-i18n="cmp.r2Mpc">线性预测模型在强非线性区退化</td>
-                <td class="col-ha" data-i18n="cmp.r2Ha">前馈补偿 + 工况自适应微调</td>
+                <td><strong data-i18n="cmp.r2Dim">非线性与多尺度耦合</strong></td>
+                <td data-i18n="cmp.r2Pid">固定增益，工况迁移易引发振荡或迟缓</td>
+                <td data-i18n="cmp.r2Mpc">线性假设在强非线性热工/电力区退化</td>
+                <td class="ha-col" data-i18n="cmp.r2Ha">多尺度滚动优化与安全屏障自适应补偿</td>
               </tr>
               <tr>
-                <td><strong data-i18n="cmp.r3Dim">底层安全与联锁保障</strong></td>
-                <td data-i18n="cmp.r3Pid">依赖 DCS/PLC 固有联锁</td>
-                <td data-i18n="cmp.r3Mpc">需额外部署约束求解降级逻辑</td>
-                <td class="col-ha" data-i18n="cmp.r3Ha">硬限幅 + 看门狗毫秒级无扰回退 PID</td>
+                <td><strong data-i18n="cmp.r3Dim">功能安全与回退保障</strong></td>
+                <td data-i18n="cmp.r3Pid">依赖底层固有联锁保护</td>
+                <td data-i18n="cmp.r3Mpc">约束不可行时需人工定制降级逻辑</td>
+                <td class="ha-col" data-i18n="cmp.r3Ha">独立安全隔离 + 硬屏障限幅 + 无扰动回退</td>
               </tr>
               <tr>
-                <td><strong data-i18n="cmp.r4Dim">边缘算力与部署复杂度</strong></td>
-                <td data-i18n="cmp.r4Pid">极低（PLC 原生）</td>
-                <td data-i18n="cmp.r4Mpc">高（专用工控机 + 商业授权）</td>
-                <td class="col-ha" data-i18n="cmp.r4Ha">轻量边缘网关，支持影子模式平滑接入</td>
+                <td><strong data-i18n="cmp.r4Dim">边缘算力与部署形态</strong></td>
+                <td data-i18n="cmp.r4Pid">极低（原生嵌入式执行）</td>
+                <td data-i18n="cmp.r4Mpc">高（专用工控机与封闭商业授权）</td>
+                <td class="ha-col" data-i18n="cmp.r4Ha">轻量赛博物理边缘网关，影子模式平滑接入</td>
               </tr>
               <tr>
-                <td><strong data-i18n="cmp.r5Dim">文档与效果可追溯性</strong></td>
-                <td data-i18n="cmp.r5Pid">分散在个人笔记，难以复现</td>
-                <td data-i18n="cmp.r5Mpc">封闭商业工程文件</td>
-                <td class="col-ha" data-i18n="cmp.r5Ha">全链路遥测日志 + MD/PDF/图表自动归档</td>
+                <td><strong data-i18n="cmp.r5Dim">数据审计与知识沉淀</strong></td>
+                <td data-i18n="cmp.r5Pid">分散于个人记录，跨工况难以复现</td>
+                <td data-i18n="cmp.r5Mpc">封闭工程二进制文件，复用门槛高</td>
+                <td class="ha-col" data-i18n="cmp.r5Ha">全周期遥测回放与标准化技术文档资产库</td>
               </tr>
             </tbody>
           </table>
@@ -320,165 +393,62 @@
       </div>
     </section>
 
-    <!-- 04. PROGRESSIVE FULL-STACK PRODUCT MATRIX (AUTO-INDEXED MD / PDF / PNG) -->
-    <section class="section reveal" id="products">
+    <section class="section" id="contact">
       <div class="container">
-        <span class="section-kicker" data-i18n="projects.kicker">PRODUCT CATALOG // AUTO-INDEXED</span>
-        <h2 class="section-title" data-i18n="projects.title">全栈产品矩阵逐项深度介绍</h2>
-        <p class="section-lead" data-i18n="projects.desc">
-          所有产品的陈述文件（.md）、使用指南（.pdf）与效果图表（.png/.jpg）均由仓库 products/ 目录自动检索生成，点击按钮即可在线阅读或放大检视。
-        </p>
-
-        <div class="catalog-stats" aria-label="Catalog Telemetry">
-          <div class="stat-tile">
-            <span class="stat-tile-label" data-i18n="stats.products">索引产品数</span>
-            <span class="stat-tile-value" id="statProducts">4</span>
-          </div>
-          <div class="stat-tile">
-            <span class="stat-tile-label" data-i18n="stats.docs">MD 陈述文档</span>
-            <span class="stat-tile-value" id="statDocs">5</span>
-          </div>
-          <div class="stat-tile">
-            <span class="stat-tile-label" data-i18n="stats.guides">PDF 使用指南</span>
-            <span class="stat-tile-value" id="statGuides">4</span>
-          </div>
-          <div class="stat-tile">
-            <span class="stat-tile-label" data-i18n="stats.charts">效果图表资产</span>
-            <span class="stat-tile-value" id="statCharts">4</span>
-          </div>
-        </div>
-
-        <div class="filter-toolbar">
-          <div class="filter-group" role="group" aria-label="Category Filter">
-            <button type="button" class="filter-btn active" data-category="all" data-i18n="projects.filterAll">全部</button>
-            <button type="button" class="filter-btn" data-category="control" data-i18n="projects.filterControl">控制智能体</button>
-            <button type="button" class="filter-btn" data-category="simulation" data-i18n="projects.filterSim">数字仿真</button>
-            <button type="button" class="filter-btn" data-category="edge" data-i18n="projects.filterEdge">边缘通信</button>
-          </div>
-          <div class="search-box">
-            <input
-              type="search"
-              id="projectSearch"
-              class="search-input"
-              data-i18n-placeholder="projects.searchPlaceholder"
-              placeholder="搜索产品代号、名称、标签..."
-              aria-label="Search Projects"
-            />
-          </div>
-        </div>
-
-        <div class="dossiers-stack" id="projectsGrid"></div>
-
-        <div class="extension-banner">
-          <p data-i18n="projects.bannerText">
-            维护提示：在 products/&lt;产品目录&gt;/ 放入 .md / .pdf / .png / .jpg 后推送至 GitHub，工作流将自动更新全站目录，详见 MAINTENANCE.md。
-          </p>
-          <a class="btn btn-sm" href="https://github.com/HenAuto/henauto.github.io/blob/main/MAINTENANCE.md" target="_blank" rel="noopener noreferrer" data-i18n="projects.bannerLink">
-            查看仓库维护手册 →
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05. INDUSTRIAL SCENARIOS & DUAL-TRACK AUDIENCE SPLIT -->
-    <section class="section section-subtle reveal">
-      <div class="container">
-        <span class="section-kicker" data-i18n="scen.kicker">INDUSTRIAL DEPLOYMENT SCENARIOS</span>
-        <h2 class="section-title" data-i18n="scen.title">典型工业过程应用场景</h2>
-        <p class="section-lead" data-i18n="scen.desc">针对高滞后、强非线性与频繁负荷切换的连续流程装置，提供可量化、可回退的工程落地路径。</p>
-
-        <div class="bento-3" style="margin:36px 0 44px;">
-          <article class="bento-card">
-            <span class="bento-index">SCENARIO // 01</span>
-            <h3 data-i18n="scen.c1Title">化工与精细反应釜温控</h3>
-            <p data-i18n="scen.c1Desc">应对放热反应非线性增益漂移与原料批次波动，通过前馈补偿与限幅闭环抑制温度超调。</p>
-            <div class="bento-foot" data-i18n="scen.c1Metric">FOCUS // NONLINEAR CSTR &amp; OVERSHOOT CLAMP</div>
-          </article>
-          <article class="bento-card">
-            <span class="bento-index">SCENARIO // 02</span>
-            <h3 data-i18n="scen.c2Title">能源热电与蒸汽母管压力协调</h3>
-            <p data-i18n="scen.c2Desc">在多锅炉并行与下游用汽负荷阶跃冲击下，加速压力恢复并降低调节阀高频动作磨损。</p>
-            <div class="bento-foot" data-i18n="scen.c2Metric">FOCUS // LOAD DISTURBANCE &amp; VALVE TV REDUCTION</div>
-          </article>
-          <article class="bento-card">
-            <span class="bento-index">SCENARIO // 03</span>
-            <h3 data-i18n="scen.c3Title">水处理与连续加药大滞后回路</h3>
-            <p data-i18n="scen.c3Desc">结合 LoopTune 自动辨识纯滞后特征，解决长管道传输延迟导致的加药过量与周期性振荡。</p>
-            <div class="bento-foot" data-i18n="scen.c3Metric">FOCUS // FOPDT DEAD-TIME &amp; DOSING STABILITY</div>
-          </article>
-        </div>
-
-        <div class="dual-track">
-          <div class="track-card">
-            <span class="track-kicker" data-i18n="track.k1">FOR CONTROL ENGINEERS &amp; RESEARCHERS</span>
-            <h3 data-i18n="track.t1">面向自控工程师与研究者</h3>
-            <p data-i18n="track.p1">开源基准仿真 PlantSim-Lab、自动辨识整定 LoopTune，以及完整可复现的 Markdown 陈述与 PDF 工程指南。</p>
-            <div class="track-actions">
+        <div class="dual-grid">
+          <div class="dual-card">
+            <span class="kicker" style="margin:0;" data-i18n="track.k1">ENGINEERS &amp; RESEARCHERS</span>
+            <h3 data-i18n="track.t1">面向系统工程师与前沿研究者</h3>
+            <p data-i18n="track.p1">开放跨行业数字基准沙盒 PlantSim-Lab、在线辨识综合引擎 LoopTune，以及可复现的技术陈述与工程指南。</p>
+            <div class="dual-actions">
               <a class="btn btn-dark" href="https://github.com/HenAuto" target="_blank" rel="noopener noreferrer" data-i18n="track.b1">探索 GitHub 仓库 →</a>
             </div>
           </div>
-          <div class="track-card dark">
-            <span class="track-kicker" data-i18n="track.k2">FOR INDUSTRIAL PLANTS &amp; TEAMS</span>
-            <h3 data-i18n="track.t2">面向流程工业与企业团队</h3>
-            <p data-i18n="track.p2">从 72 小时只读影子模式零风险审计起步，经由 EdgeBridge IO 平滑接入现有 DCS/PLC，全程硬件联锁优先。</p>
-            <div class="track-actions">
-              <a class="btn btn-blue" href="#contact" data-i18n="track.b2">联系技术合作 →</a>
+          <div class="dual-card dark">
+            <span class="kicker" style="margin:0;color:#8ab4f8;" data-i18n="track.k2">ENERGY &amp; PROCESS ENTERPRISES</span>
+            <h3 data-i18n="track.t2">面向能源电力与流程制造企业</h3>
+            <p data-i18n="track.p2">从 72 小时零写入只读影子审计起步，经由 EdgeBridge IO 遵循 IEC 62443 隔离规范平滑融入现有运行体系。</p>
+            <div class="dual-actions">
+              <a class="btn btn-blue" href="mailto:zhjin73@gmail.com" data-i18n="track.b2">联系技术合作 →</a>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- 06. ENGINEERING FAQ & CONTACT -->
-    <section class="section reveal" id="contact">
-      <div class="container">
-        <span class="section-kicker" data-i18n="faq.kicker">ENGINEERING Q&amp;A</span>
-        <h2 class="section-title" data-i18n="faq.title">工程落地常见技术问题</h2>
-        <p class="section-lead" data-i18n="faq.desc">关于安全边界、现场协议兼容、数据隐私与持续文档维护的直接解答。</p>
-
-        <div class="faq-stack">
-          <details class="faq-item" open>
-            <summary data-i18n="faq.q1">智能体发生异常或边缘节点断网时，现场装置会失控吗？</summary>
-            <div class="faq-body" data-i18n="faq.a1">
-              不会。HenAuto 将硬件 SIS/ESD 与 PLC 原生联锁置于最高优先级。EdgeBridge IO 维护毫秒级看门狗心跳，一旦超时、传感器坏值或输出触及安全包络边界，系统立即触发无扰动切换（Bumpless Transfer）退回原有基准 PID 回路。
-            </div>
-          </details>
-          <details class="faq-item">
-            <summary data-i18n="faq.q2">上线前必须直接接管阀门写权限吗？</summary>
-            <div class="faq-body" data-i18n="faq.a2">
-              不需要。标准投运严格遵循三阶段渐进协议：首先在只读影子模式（Shadow Mode）下运行 72 小时以上，同步记录智能体建议动作与基准 PID 实测曲线，待工程师核验收益与边界后再进入操作指导或限幅闭环。
-            </div>
-          </details>
-          <details class="faq-item">
-            <summary data-i18n="faq.q3">后续发布新产品版本时，官网文档、PDF 指南和图表如何更新？</summary>
-            <div class="faq-body" data-i18n="faq.a3">
-              无需修改任何前端代码。只需将新版 Markdown 陈述文件放入 products/&lt;产品目录&gt;/docs/、PDF 使用指南放入 guides/、效果图表（PNG/JPG）放入 charts/ 并提交至 GitHub，内置 GitHub Actions 会自动扫描更新全站索引并重新部署。
-            </div>
-          </details>
+        <div style="margin-top:88px;">
+          <span class="kicker" data-i18n="faq.kicker">TECHNICAL FAQ</span>
+          <h2 class="sec-title" data-i18n="faq.title">工程落地常见技术问题</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary data-i18n="faq.q1">在线策略出现异常或边缘通信中断时，现场设备会失去稳定边界吗？</summary>
+              <div class="faq-body" data-i18n="faq.a1">不会。依据 IEC 61511 功能安全独立性准则，既有硬件联锁与紧急保护系统始终拥有最高优先级。EdgeBridge IO 持续维护亚秒级看门狗心跳，一旦发生通信超时、传感器坏值或输出触及安全屏障边界，系统立即触发无扰动状态衔接平滑切回基准策略。</div>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq.q2">现场试运行是否必须直接开放底层执行机构的写入权限？</summary>
+              <div class="faq-body" data-i18n="faq.a2">不需要。标准投运严格遵循三阶段渐进规范：首先在只读影子模式下连续审计 72 小时以上，离线量化智能体建议与现场基准的能效及稳定性差异，经工程师复核鲁棒裕度后再进入辅助指导或安全包络闭环。</div>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq.q3">在智能电网、陶瓷窑炉和工业锅炉等不同场景下，如何统一量化收益？</summary>
+              <div class="faq-body" data-i18n="faq.a3">平台内置统一的多目标评测体系：除经典误差积分（IAE/ISE）、峰值超调与执行机构总变差（TV）外，还支持按行业扩展网损与电压越限率（智能电网）、单位产品燃气单耗与烧成温差（陶瓷窑炉）、热效率与 NOx 排放 Pareto 前沿（工业锅炉）。</div>
+            </details>
+          </div>
         </div>
 
-        <div style="margin-top:68px;">
-          <span class="section-kicker" data-i18n="contact.kicker">CONTACT &amp; OPEN SOURCE</span>
-          <h2 class="section-title" data-i18n="contact.title">联系我们</h2>
-          <p class="section-lead" data-i18n="contact.desc">欢迎围绕工业过程控制、智能体算法验证与开源生态开展交流与合作。</p>
-
-          <div class="contact-grid">
-            <div class="contact-card">
-              <h3 style="margin:0;" data-i18n="contact.emailTitle">电子邮件</h3>
-              <p style="margin:0;color:var(--ink-secondary);" data-i18n="contact.emailDesc">技术交流、项目合作与文档反馈</p>
-              <div class="contact-value">zhjin73@gmail.com</div>
-              <div class="track-actions">
-                <button type="button" class="btn btn-dark" id="copyEmailBtn" data-i18n="contact.copyEmail">复制邮箱地址</button>
-                <a class="btn" href="mailto:zhjin73@gmail.com" data-i18n="contact.sendEmail">发送邮件</a>
-              </div>
+        <div class="contact-row">
+          <div class="contact-box">
+            <span class="kicker" style="margin:0;" data-i18n="contact.emailTitle">电子邮件</span>
+            <div class="contact-val">zhjin73@gmail.com</div>
+            <p style="margin:0;color:var(--ink-2);font-size:0.92rem;" data-i18n="contact.emailDesc">前沿研究交流、现场试点合作与技术文档反馈</p>
+            <div class="dual-actions">
+              <button type="button" class="btn btn-dark btn-sm" id="copyEmailBtn" data-i18n="contact.copyEmail">复制邮箱地址</button>
+              <a class="btn btn-sm" href="mailto:zhjin73@gmail.com" data-i18n="contact.sendEmail">发送邮件</a>
             </div>
-            <div class="contact-card">
-              <h3 style="margin:0;" data-i18n="contact.githubTitle">GitHub 组织</h3>
-              <p style="margin:0;color:var(--ink-secondary);" data-i18n="contact.githubDesc">开源代码仓库、产品资产目录与版本发布</p>
-              <div class="contact-value">https://github.com/HenAuto</div>
-              <div class="track-actions">
-                <a class="btn btn-dark" href="https://github.com/HenAuto" target="_blank" rel="noopener noreferrer" data-i18n="contact.visitGithub">访问 HenAuto GitHub →</a>
-              </div>
+          </div>
+          <div class="contact-box">
+            <span class="kicker" style="margin:0;" data-i18n="contact.githubTitle">GitHub 组织</span>
+            <div class="contact-val">https://github.com/HenAuto</div>
+            <p style="margin:0;color:var(--ink-2);font-size:0.92rem;" data-i18n="contact.githubDesc">开源代码仓库、数字孪生基准套件与版本发布</p>
+            <div class="dual-actions">
+              <a class="btn btn-dark btn-sm" href="https://github.com/HenAuto" target="_blank" rel="noopener noreferrer" data-i18n="contact.visitGithub">访问 HenAuto GitHub →</a>
             </div>
           </div>
         </div>
@@ -488,61 +458,58 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-top">
-        <div class="footer-col">
+      <div class="footer-cols">
+        <div>
           <div style="font-weight:700;font-size:1.05rem;margin-bottom:8px;">HenAuto</div>
-          <p style="margin:0;color:var(--ink-secondary);font-size:0.9rem;max-width:340px;">
-            For Better Process Control — Safety-bounded autonomous control agents, loop tuning &amp; reproducible plant benchmarks.
-          </p>
+          <p style="margin:0;color:var(--ink-2);font-size:0.9rem;max-width:360px;" data-i18n="footer.desc">For Better Process Control — 面向智能电网、陶瓷流程工业与工业锅炉的安全自主决策与多尺度优化平台。</p>
         </div>
-        <div class="footer-col">
-          <h4>Products</h4>
-          <ul class="footer-links">
+        <div>
+          <h4 data-i18n="footer.colProducts">产品矩阵</h4>
+          <ul>
             <li><a href="#product-ha-01-agent-core">HA-01 HenAuto Agent Core</a></li>
             <li><a href="#product-ha-02-looptune-agent">HA-02 LoopTune Agent</a></li>
             <li><a href="#product-ha-03-plantsim-lab">HA-03 PlantSim-Lab</a></li>
             <li><a href="#product-ha-04-edgebridge-io">HA-04 EdgeBridge IO</a></li>
           </ul>
         </div>
-        <div class="footer-col">
-          <h4>Resources</h4>
-          <ul class="footer-links">
-            <li><a href="#architecture">Architecture &amp; Safety</a></li>
-            <li><a href="https://github.com/HenAuto/henauto.github.io/blob/main/MAINTENANCE.md" target="_blank" rel="noopener noreferrer">Maintenance Manual (MAINTENANCE.md)</a></li>
-            <li><a href="https://github.com/HenAuto" target="_blank" rel="noopener noreferrer">GitHub Organization</a></li>
+        <div>
+          <h4 data-i18n="footer.colResources">技术资源</h4>
+          <ul>
+            <li><a href="#architecture" data-i18n="footer.resArch">系统架构与运行时安全</a></li>
+            <li><a href="https://github.com/HenAuto/henauto.github.io/blob/main/MAINTENANCE.md" target="_blank" rel="noopener noreferrer" data-i18n="footer.resDocs">仓库维护手册</a></li>
+            <li><a href="https://github.com/HenAuto" target="_blank" rel="noopener noreferrer" data-i18n="footer.resGithub">GitHub 组织主页</a></li>
             <li><a href="mailto:zhjin73@gmail.com">zhjin73@gmail.com</a></li>
           </ul>
         </div>
       </div>
 
-      <div class="monumental-brand" aria-hidden="true">HenAuto</div>
+      <div class="monumental-mark" aria-hidden="true">HenAuto</div>
 
-      <div class="footer-bottom">
+      <div class="footer-meta">
         <span data-i18n="footer.rights">© 2026 HenAuto — For Better Process Control</span>
-        <span class="mono" style="font-size:0.76rem;">ZERO-BUILD STATIC · AUTO ASSET CATALOG</span>
+        <span class="mono" style="font-size:0.74rem;" data-i18n="footer.tagline">CYBER-PHYSICAL DECISION &amp; OPTIMIZATION</span>
       </div>
     </div>
   </footer>
 
-  <!-- Unified Product Detail & Auto-Asset Modal -->
   <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-dialog">
       <div class="modal-header">
         <div>
-          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-            <span class="code-badge" id="modalCode">HA-01</span>
-            <span class="status-badge" id="modalStatus">Active</span>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+            <span class="step-code" id="modalCode">HA-01</span>
+            <span class="step-status" id="modalStatus">Active</span>
           </div>
           <h3 id="modalTitle" style="margin:0;font-size:1.35rem;">Product Title</h3>
-          <p id="modalTagline" style="margin:4px 0 0;color:var(--ink-secondary);font-size:0.9rem;"></p>
+          <p id="modalTagline" style="margin:4px 0 0;color:var(--ink-2);font-size:0.9rem;"></p>
         </div>
         <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close">×</button>
       </div>
       <div class="modal-tabs" role="tablist">
         <button type="button" class="modal-tab active" data-tab="overview" data-i18n="modal.tabOverview">概览</button>
-        <button type="button" class="modal-tab" data-tab="docs"><span data-i18n="modal.tabDocs">陈述文档 (MD)</span> <span id="tabDocsCount">(0)</span></button>
-        <button type="button" class="modal-tab" data-tab="guides"><span data-i18n="modal.tabGuides">使用指南 (PDF)</span> <span id="tabGuidesCount">(0)</span></button>
-        <button type="button" class="modal-tab" data-tab="charts"><span data-i18n="modal.tabCharts">效果图表 (IMG)</span> <span id="tabChartsCount">(0)</span></button>
+        <button type="button" class="modal-tab" data-tab="docs"><span data-i18n="modal.tabDocs">技术陈述 (MD)</span> <span id="tabDocsCount">(0)</span></button>
+        <button type="button" class="modal-tab" data-tab="guides"><span data-i18n="modal.tabGuides">工程指南 (PDF)</span> <span id="tabGuidesCount">(0)</span></button>
+        <button type="button" class="modal-tab" data-tab="charts"><span data-i18n="modal.tabCharts">效果图表</span> <span id="tabChartsCount">(0)</span></button>
       </div>
       <div class="modal-body" id="modalBody"></div>
     </div>

@@ -1,11 +1,7 @@
-/* ==========================================================================
-   HenAuto Official Website — Antigravity-Grade Industrial Design System
-   Pure Daylight Precision · Kinetic Typography · Zero-Build Modular CSS
-   ========================================================================== */
 @import url("./modules/tokens.css");
 @import url("./modules/base.css");
 @import url("./modules/header.css");
 @import url("./modules/hero.css");
+@import url("./modules/scrolly.css");
 @import url("./modules/sections.css");
-@import url("./modules/dossier.css");
 @import url("./modules/modal.css");

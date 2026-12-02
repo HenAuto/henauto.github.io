@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.0",
-  "generatedAt": "2026-12-02T13:23:08Z",
+  "generatedAt": "2026-12-02T14:36:53Z",
   "count": 4,
   "products": [
     {
@@ -19,8 +19,8 @@
         "en": "HenAuto Agent Core"
       },
       "tagline": {
-        "zh": "面向连续工业过程控制的安全增强型智能体内核",
-        "en": "Safety-bounded autonomous agent runtime for continuous process control"
+        "zh": "面向复杂能源与流程系统的安全增强型自主决策内核",
+        "en": "Runtime-assured autonomous decision kernel for complex energy & process systems"
       },
       "summary": {
         "zh": "将大语言模型与控制工程约束结合，在严格安全包络与确定性联锁保护下，实现设定值优化、扰动抑制与闭环协同控制。",
@@ -45,14 +45,14 @@
         "PID"
       ],
       "repoUrl": "https://github.com/HenAuto",
-      "layer": "L4 · RUNTIME ENGINE",
+      "layer": "L4 · RUNTIME ASSURANCE ENGINE",
       "challenge": {
-        "zh": "连续工业装置在原料组分漂移、大幅负荷切换或放热非线性工况下，固定参数 PID 往往响应滞后或反复振荡，迫使操作员切回手动。",
-        "en": "Fixed-gain PID loops struggle under feedstock drift, large load swings, and nonlinear exothermic regimes, forcing manual operator intervention."
+        "zh": "在新能源高渗透配电网、多温区陶瓷烧成窑炉与变煤质工业锅炉中，系统呈现强非线性、多变量耦合与多时间尺度扰动，静态定参数策略极易性能退化。",
+        "en": "High-renewable grids, multi-zone ceramic kilns, and variable-fuel boilers exhibit strong nonlinearity and multi-scale coupling where fixed-gain policies degrade."
       },
       "mechanism": {
-        "zh": "以独立安全包络层包裹自适应前馈与动态阻尼策略，实时采集 SP/PV/MV 与扰动特征；所有控制输出强制经过幅值/速率硬限幅与 PLC 看门狗校验，异常毫秒级无扰切回基准 PID。",
-        "en": "Wraps adaptive feedforward and dynamic damping policies inside a deterministic safety envelope. Every MV action passes amplitude/slew-rate clamps and PLC watchdog checks with bumpless PID fallback."
+        "zh": "融合安全屏障函数（Barrier Functions）与运行时安全保障（RTA），在统一约束优化框架内动态协调多目标输出；所有动作均受幅值、速率与状态边界硬约束，异常毫秒级无扰衔接至基准策略。",
+        "en": "Combines Barrier Functions with Runtime Assurance (RTA) in a unified constrained optimization kernel; every action respects hard amplitude/rate bounds with bumpless fallback."
       },
       "specs": [
         {
@@ -89,9 +89,9 @@
         "docs": [
           {
             "name": "01-overview.md",
-            "title": "HenAuto Agent Core (HA-01) — 产品技术陈述",
+            "title": "HenAuto Agent Core (HA-01) 技术陈述",
             "path": "products/ha-01-agent-core/docs/01-overview.md",
-            "sizeKB": 2.9
+            "sizeKB": 3.0
           },
           {
             "name": "02-safety-and-deployment.md",
@@ -105,7 +105,7 @@
             "name": "HA-01-User-Guide.pdf",
             "title": "HA 01 User Guide",
             "path": "products/ha-01-agent-core/guides/HA-01-User-Guide.pdf",
-            "sizeKB": 33.9
+            "sizeKB": 35.2
           }
         ],
         "charts": [
@@ -114,7 +114,7 @@
             "title": "step response comparison",
             "path": "products/ha-01-agent-core/charts/step-response-comparison.png",
             "ext": "png",
-            "sizeKB": 108.6
+            "sizeKB": 107.0
           }
         ]
       }
@@ -135,8 +135,8 @@
         "en": "LoopTune Agent"
       },
       "tagline": {
-        "zh": "自动化回路辨识与 PID 参数整定助手",
-        "en": "Automated loop identification and PID tuning assistant"
+        "zh": "面向大滞后与多变量系统的在线动态辨识与鲁棒参数综合引擎",
+        "en": "Online dynamic identification and robust parameter synthesis engine"
       },
       "summary": {
         "zh": "基于历史运行数据或阶跃响应实验自动辨识 FOPDT 等过程模型，并按鲁棒性偏好生成可验证的 PID 参数整定方案。",
@@ -161,14 +161,14 @@
         "Diagnostics"
       ],
       "repoUrl": "https://github.com/HenAuto",
-      "layer": "L4 · IDENTIFICATION & TUNING",
+      "layer": "L4 · ONLINE IDENTIFICATION & SYNTHESIS",
       "challenge": {
-        "zh": "大型流程工厂通常运行数百至上千个 PID 回路，人工逐个做阶跃试验与参数试凑耗时极长，大量回路长期处于亚健康振荡或迟缓状态。",
-        "en": "Process plants operate hundreds to thousands of PID loops; manual step-testing and trial-and-error tuning leave most loops sluggish or oscillatory."
+        "zh": "大型能源与热工装置包含数百个相互耦合的动态子系统，人工逐一做激励辨识与参数寻优成本极高，且难以在快速响应与鲁棒稳定裕度之间保持全局一致。",
+        "en": "Large-scale energy and thermal assets contain hundreds of coupled dynamics where manual identification cannot consistently balance responsiveness and robustness."
       },
       "mechanism": {
-        "zh": "自动识别历史趋势或安全小幅阶跃段（2%–5% MV），通过非线性最小二乘拟合 FOPDT/SOPDT 过程模型（增益 K、时间常数 τ、纯滞后 θ），并基于 SIMC / Lambda 鲁棒整定律显式约束最大灵敏度峰 Ms ≤ 1.6。",
-        "en": "Detects steady-state & safe small step segments (2%–5% MV), fits FOPDT/SOPDT dynamics (K, τ, θ), and synthesizes SIMC/Lambda PID gains under explicit robustness margin Ms ≤ 1.6."
+        "zh": "从微幅安全激励或历史运行流中自动提取惯性与纯滞后特征（FOPDT/SOPDT），结合 Skogestad SIMC 鲁棒整定律与改进微分补偿，显式约束灵敏度峰值 Ms ≤ 1.6。",
+        "en": "Extracts inertia and dead-time dynamics (FOPDT/SOPDT) from low-amplitude excitation and synthesizes SIMC robust parameters under explicit sensitivity bounds Ms ≤ 1.6."
       },
       "specs": [
         {
@@ -215,7 +215,7 @@
             "name": "HA-02-User-Guide.pdf",
             "title": "HA 02 User Guide",
             "path": "products/ha-02-looptune-agent/guides/HA-02-User-Guide.pdf",
-            "sizeKB": 29.3
+            "sizeKB": 35.0
           }
         ],
         "charts": [
@@ -224,7 +224,7 @@
             "title": "loop tuning convergence",
             "path": "products/ha-02-looptune-agent/charts/loop-tuning-convergence.png",
             "ext": "png",
-            "sizeKB": 91.8
+            "sizeKB": 86.8
           }
         ]
       }
@@ -245,8 +245,8 @@
         "en": "PlantSim-Lab"
       },
       "tagline": {
-        "zh": "过程控制算法基准测试与数字沙盒环境",
-        "en": "Standardized process control benchmark and digital sandbox"
+        "zh": "覆盖智能电网、热工窑炉与锅炉燃烧的标准化数字孪生评测平台",
+        "en": "Standardized digital benchmark suite across smart grids, kilns, and boilers"
       },
       "summary": {
         "zh": "提供覆盖一阶惯性、大纯滞后、非线性反应釜（CSTR）及多变量耦合（MIMO）的标准测试场景，用于统一评估 PID、MPC 与智能体控制算法。",
@@ -271,14 +271,14 @@
         "MIMO"
       ],
       "repoUrl": "https://github.com/HenAuto",
-      "layer": "L4 · DIGITAL SANDBOX",
+      "layer": "L4 · CYBER-PHYSICAL BENCHMARK SANDBOX",
       "challenge": {
-        "zh": "新控制算法缺乏统一、可复现的工业对象基准测试环境，现场直接试错成本高、安全风险不可控，且不同算法间难以公平量化对比。",
-        "en": "New control algorithms lack reproducible industrial benchmarks; direct field trial carries unacceptable safety risks and prevents fair apples-to-apples evaluation."
+        "zh": "前沿多智能体与预测控制算法缺乏跨行业、可复现的高保真验证基准，直接在线验证存在运行风险，不同范式之间难以进行公平的多目标量化对比。",
+        "en": "Frontier multi-agent and predictive algorithms lack reproducible cross-domain benchmarks for safe pre-deployment validation and fair multi-objective scoring."
       },
       "mechanism": {
-        "zh": "内置一阶惯性、大纯滞后 FOPDT、非线性连续搅拌反应釜（CSTR）及 2×2 强耦合 MIMO 精馏塔对象，精确注入测量噪声、负载阶跃与执行器饱和死区，统一输出 IAE/ISE/超调量/阀门总变差指标。",
-        "en": "Provides reproducible First-Order, Dead-Time FOPDT, Nonlinear CSTR, and Coupled 2x2 MIMO benchmarks with sensor noise, load steps, actuator saturation, and standardized IAE/TV scoring."
+        "zh": "内置微网调频调压、陶瓷辊道窑多温区传热、工业锅炉炉膛燃烧与非线性反应釜等高保真动态对象，统一输出误差积分（IAE）、排放-能效 Pareto 前沿与执行机构总变差（TV）。",
+        "en": "Models microgrid Volt-VAR/frequency dynamics, multi-zone roller kiln heat transfer, boiler combustion, and nonlinear reactors with unified IAE, Pareto efficiency, and TV metrics."
       },
       "specs": [
         {
@@ -325,7 +325,7 @@
             "name": "HA-03-User-Guide.pdf",
             "title": "HA 03 User Guide",
             "path": "products/ha-03-plantsim-lab/guides/HA-03-User-Guide.pdf",
-            "sizeKB": 30.5
+            "sizeKB": 33.6
           }
         ],
         "charts": [
@@ -334,7 +334,7 @@
             "title": "plant dynamics benchmark",
             "path": "products/ha-03-plantsim-lab/charts/plant-dynamics-benchmark.png",
             "ext": "png",
-            "sizeKB": 74.7
+            "sizeKB": 72.7
           }
         ]
       }
@@ -355,8 +355,8 @@
         "en": "EdgeBridge IO"
       },
       "tagline": {
-        "zh": "低延迟工业协议网关与边缘遥测桥接层",
-        "en": "Low-latency industrial protocol gateway and edge telemetry bridge"
+        "zh": "低延迟、可审计的赛博物理边缘遥测与安全隔离桥接层",
+        "en": "Low-latency, auditable cyber-physical edge telemetry and isolation bridge"
       },
       "summary": {
         "zh": "打通 OPC UA、Modbus 与 MQTT 等现场总线协议，提供点位映射、限速写保护、断网环形缓存与只读影子模式。",
@@ -381,14 +381,14 @@
         "Telemetry"
       ],
       "repoUrl": "https://github.com/HenAuto",
-      "layer": "L2 · INDUSTRIAL EDGE GATEWAY",
+      "layer": "L2 · CYBER-PHYSICAL EDGE GATEWAY",
       "challenge": {
-        "zh": "工厂 DCS/PLC 网络协议异构且严禁不受控的外部写入，普通 IT 脚本极易引发点位误写、周期抖动或网络中断导致遥测数据丢失。",
-        "en": "Plant DCS/PLC networks use heterogeneous buses and prohibit uncontrolled external writes; naive IT scripts risk tag corruption, jitter, and telemetry loss."
+        "zh": "能源与制造现场协议异构且对网络分区隔离有严苛要求，未经隔离的外部计算节点极易引发通信抖动、数据断链或越权指令风险。",
+        "en": "Energy and manufacturing sites use heterogeneous field protocols with strict zone isolation requirements where naive edge scripts risk jitter, data loss, or unauthorized writes."
       },
       "mechanism": {
-        "zh": "以轻量级确定性边缘进程对接 OPC UA / Modbus TCP / MQTT，默认以只读影子模式（Shadow Read-Only）运行；任何写点位必须显式配置白名单、上下限与单步最大步长，并具备本地环形落盘缓存。",
-        "en": "Lightweight deterministic edge daemon bridging OPC UA, Modbus TCP, and MQTT. Defaults to Shadow Read-Only mode with strict tag whitelists, slew clamps, and local ring-buffer persistence."
+        "zh": "遵循 IEC 62443 分区导管安全架构，支持 OPC UA（IEC 62541）、Modbus TCP 与 MQTT 毫秒级确定性采集，默认以零写入只读影子模式运行并内置本地环形落盘缓存。",
+        "en": "Aligned with IEC 62443 zone-conduit security, bridging OPC UA (IEC 62541), Modbus TCP, and MQTT in deterministic shadow read-only mode with local ring-buffer persistence."
       },
       "specs": [
         {
@@ -435,7 +435,7 @@
             "name": "HA-04-User-Guide.pdf",
             "title": "HA 04 User Guide",
             "path": "products/ha-04-edgebridge-io/guides/HA-04-User-Guide.pdf",
-            "sizeKB": 29.8
+            "sizeKB": 34.8
           }
         ],
         "charts": [
@@ -444,7 +444,7 @@
             "title": "edge latency profile",
             "path": "products/ha-04-edgebridge-io/charts/edge-latency-profile.png",
             "ext": "png",
-            "sizeKB": 96.0
+            "sizeKB": 92.7
           }
         ]
       }

@@ -14,8 +14,8 @@
     "en": "LoopTune Agent"
   },
   "tagline": {
-    "zh": "自动化回路辨识与 PID 参数整定助手",
-    "en": "Automated loop identification and PID tuning assistant"
+    "zh": "面向大滞后与多变量系统的在线动态辨识与鲁棒参数综合引擎",
+    "en": "Online dynamic identification and robust parameter synthesis engine"
   },
   "summary": {
     "zh": "基于历史运行数据或阶跃响应实验自动辨识 FOPDT 等过程模型，并按鲁棒性偏好生成可验证的 PID 参数整定方案。",
@@ -40,14 +40,14 @@
     "Diagnostics"
   ],
   "repoUrl": "https://github.com/HenAuto",
-  "layer": "L4 · IDENTIFICATION & TUNING",
+  "layer": "L4 · ONLINE IDENTIFICATION & SYNTHESIS",
   "challenge": {
-    "zh": "大型流程工厂通常运行数百至上千个 PID 回路，人工逐个做阶跃试验与参数试凑耗时极长，大量回路长期处于亚健康振荡或迟缓状态。",
-    "en": "Process plants operate hundreds to thousands of PID loops; manual step-testing and trial-and-error tuning leave most loops sluggish or oscillatory."
+    "zh": "大型能源与热工装置包含数百个相互耦合的动态子系统，人工逐一做激励辨识与参数寻优成本极高，且难以在快速响应与鲁棒稳定裕度之间保持全局一致。",
+    "en": "Large-scale energy and thermal assets contain hundreds of coupled dynamics where manual identification cannot consistently balance responsiveness and robustness."
   },
   "mechanism": {
-    "zh": "自动识别历史趋势或安全小幅阶跃段（2%–5% MV），通过非线性最小二乘拟合 FOPDT/SOPDT 过程模型（增益 K、时间常数 τ、纯滞后 θ），并基于 SIMC / Lambda 鲁棒整定律显式约束最大灵敏度峰 Ms ≤ 1.6。",
-    "en": "Detects steady-state & safe small step segments (2%–5% MV), fits FOPDT/SOPDT dynamics (K, τ, θ), and synthesizes SIMC/Lambda PID gains under explicit robustness margin Ms ≤ 1.6."
+    "zh": "从微幅安全激励或历史运行流中自动提取惯性与纯滞后特征（FOPDT/SOPDT），结合 Skogestad SIMC 鲁棒整定律与改进微分补偿，显式约束灵敏度峰值 Ms ≤ 1.6。",
+    "en": "Extracts inertia and dead-time dynamics (FOPDT/SOPDT) from low-amplitude excitation and synthesizes SIMC robust parameters under explicit sensitivity bounds Ms ≤ 1.6."
   },
   "specs": [
     {
