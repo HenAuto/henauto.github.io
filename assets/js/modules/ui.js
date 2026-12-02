@@ -116,15 +116,6 @@ export function initHeaderNavigation() {
 
   const copyBtn = document.getElementById('copyEmailBtn');
   if (copyBtn) copyBtn.addEventListener('click', () => copyEmail('zhjin73@gmail.com'));
-
-  const copySvgBtn = document.getElementById('copyLogoSvgBtn');
-  if (copySvgBtn) {
-    copySvgBtn.addEventListener('click', () => {
-      const svg = document.getElementById('brandMarkSvg');
-      if (svg) copyText(svg.outerHTML, t('toast.svgCopied'));
-    });
-  }
-
   initScrollSpy();
   initScrollReveal();
   initScrollLitManifesto();
