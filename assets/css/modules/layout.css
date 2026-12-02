@@ -334,3 +334,68 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Single-Page Scroll Progress & Anchor Offset */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 2.5px;
+  background: var(--accent-blue);
+  z-index: 200;
+  transition: width 0.08s linear;
+}
+
+section[id] {
+  scroll-margin-top: calc(var(--header-height) + 12px);
+}
+
+.nav-link.active {
+  color: var(--accent-blue);
+  background: var(--accent-blue-soft);
+  border-color: rgba(26, 115, 232, 0.28);
+  font-weight: 600;
+}
+
+.scenarios-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.scenario-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.scenario-card h3 {
+  margin: 0;
+  font-size: 1.04rem;
+}
+
+.scenario-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+.scenario-metric {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--accent-blue);
+}
+
+@media (max-width: 900px) {
+  .scenarios-grid {
+    grid-template-columns: 1fr;
+  }
+}

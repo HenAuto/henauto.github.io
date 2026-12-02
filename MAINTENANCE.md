@@ -6,8 +6,8 @@
 
 ```
 henauto.github.io/
-├── index.html                           # 官网首页（导航、闭环仿真 HUD、核心方向、精选项目、联系我们）
-├── projects.html                        # 项目目录页（分类筛选、关键词搜索、资产详情弹窗）
+├── index.html                           # 单页长文官网（含滚动联动导航、闭环仿真 HUD、架构拓扑、对比表、应用场景、完整产品目录与联系我们）
+├── projects.html                        # 兼容旧链接的自动跳转页（重定向至 index.html#products）
 ├── MAINTENANCE.md                       # 本维护手册
 ├── README.md                            # 仓库说明
 ├── .github/workflows/
@@ -140,7 +140,7 @@ git push origin main
 
 * **调整首页闭环仿真器参数**：编辑 `assets/js/modules/simulator.js` 中的 `stepPhysics()`（PID/Agent 增益与扰动幅值）。
 
-* **联系方式与分页结构**：当前保持 `index.html`（首页 + `#contact` 锚点）与 `projects.html`（项目目录）双分页结构，邮箱 `zhjin73@gmail.com` 一键复制逻辑位于 `assets/js/modules/ui.js`。
+* **联系方式与分页结构**：当前采用单页长文结构（`index.html` 全站呈现 + 顶部滚动联动导航，`projects.html` 自动重定向至 `index.html#products` 保持旧链接兼容），邮箱 `zhjin73@gmail.com` 一键复制逻辑位于 `assets/js/modules/ui.js`。
 
 ## 7. 常见问题排查（Troubleshooting）
 

@@ -24,9 +24,11 @@
   </script>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand-link" href="index.html#top" aria-label="HenAuto Home">
+      <a class="brand-link" href="#top" aria-label="HenAuto Home">
         <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
           <rect width="64" height="64" rx="6" fill="#FFFFFF" stroke="#DADCE0" stroke-width="2"/>
           <path d="M16 18V46M16 32H34M34 18V46" stroke="#202124" stroke-width="5" stroke-linecap="square"/>
@@ -40,9 +42,10 @@
       </a>
 
       <nav class="site-nav" id="siteNav" aria-label="Primary Navigation">
-        <a class="nav-link active" href="index.html#top" data-i18n="nav.home">首页</a>
-        <a class="nav-link" href="projects.html" data-i18n="nav.projects">项目目录</a>
-        <a class="nav-link" href="index.html#contact" data-i18n="nav.contact">联系我们</a>
+        <a class="nav-link active" href="#top" data-i18n="nav.home">概览</a>
+        <a class="nav-link" href="#focus" data-i18n="nav.arch">技术架构</a>
+        <a class="nav-link" href="#products" data-i18n="nav.projects">产品目录</a>
+        <a class="nav-link" href="#contact" data-i18n="nav.contact">联系我们</a>
       </nav>
 
       <div class="header-actions">
@@ -56,7 +59,7 @@
   </header>
 
   <main>
-    <!-- Hero & Live Closed-Loop Simulator -->
+    <!-- 01. Hero & Live Closed-Loop Simulator -->
     <section class="hero-section" id="top">
       <div class="container hero-grid">
         <div class="hero-copy">
@@ -66,7 +69,7 @@
             HenAuto 专注于连续过程工业的闭环控制智能体、回路自动整定与高保真数字仿真，在确定性安全边界内提升控制品质。
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="projects.html" data-i18n="hero.ctaProjects">浏览产品与文档</a>
+            <a class="btn btn-primary" href="#products" data-i18n="hero.ctaProjects">浏览产品与文档</a>
             <a class="btn" href="#contact" data-i18n="hero.ctaContact">技术合作联系</a>
           </div>
           <div class="hero-specs">
@@ -143,7 +146,7 @@
       </div>
     </section>
 
-    <!-- Core Architecture Pillars (4 Columns) -->
+    <!-- 02. Core Architecture Pillars -->
     <section class="section" id="focus">
       <div class="container">
         <div class="section-header">
@@ -178,7 +181,7 @@
       </div>
     </section>
 
-    <!-- System Topology & 3-Stage Field Commissioning -->
+    <!-- 03. System Topology & 3-Stage Field Commissioning -->
     <section class="section" id="architecture">
       <div class="container">
         <div class="section-header">
@@ -201,7 +204,6 @@
                 </marker>
               </defs>
 
-              <!-- Layer 1 -->
               <rect x="12" y="28" width="218" height="154" rx="4" fill="#F8F9FA" stroke="#BDC1C6" stroke-width="1.5"/>
               <rect x="12" y="28" width="218" height="28" rx="4" fill="#E8EAED"/>
               <text x="24" y="47" font-family="monospace" font-size="11" font-weight="700" fill="#202124">L1 // FIELD &amp; PLANT</text>
@@ -210,11 +212,9 @@
               <text x="24" y="122" font-family="monospace" font-size="11" fill="#5F6368">• SIS / ESD Interlocks</text>
               <text x="24" y="142" font-family="monospace" font-size="11" fill="#137333" font-weight="700">• Highest Safety Priority</text>
 
-              <!-- Arrow L1 <-> L2 -->
               <line x1="230" y1="86" x2="276" y2="86" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
               <line x1="276" y1="126" x2="230" y2="126" stroke="#5F6368" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
 
-              <!-- Layer 2 -->
               <rect x="280" y="28" width="218" height="154" rx="4" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.5"/>
               <rect x="280" y="28" width="218" height="28" rx="4" fill="#E8F0FE"/>
               <text x="292" y="47" font-family="monospace" font-size="11" font-weight="700" fill="#1A73E8">L2 // HA-04 EDGEBRIDGE</text>
@@ -223,11 +223,9 @@
               <text x="292" y="122" font-family="monospace" font-size="11" fill="#5F6368">• Read-Only Shadow Mode</text>
               <text x="292" y="142" font-family="monospace" font-size="11" fill="#5F6368">• Local Ring-Buffer Log</text>
 
-              <!-- Arrow L2 <-> L3 -->
               <line x1="498" y1="86" x2="544" y2="86" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
               <line x1="544" y1="126" x2="498" y2="126" stroke="#5F6368" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
 
-              <!-- Layer 3 -->
               <rect x="548" y="28" width="224" height="154" rx="4" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6"/>
               <rect x="548" y="28" width="224" height="28" rx="4" fill="#FEEFC3"/>
               <text x="560" y="47" font-family="monospace" font-size="11" font-weight="700" fill="#B06000">L3 // SAFETY GUARD</text>
@@ -236,11 +234,9 @@
               <text x="560" y="122" font-family="monospace" font-size="11" fill="#5F6368">• Watchdog Heartbeat</text>
               <text x="560" y="142" font-family="monospace" font-size="11" fill="#B06000" font-weight="700">• Bumpless PID Fallback</text>
 
-              <!-- Arrow L3 <-> L4 -->
               <line x1="772" y1="86" x2="818" y2="86" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
               <line x1="818" y1="126" x2="772" y2="126" stroke="#5F6368" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
 
-              <!-- Layer 4 -->
               <rect x="822" y="28" width="246" height="154" rx="4" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.8"/>
               <rect x="822" y="28" width="246" height="28" rx="4" fill="#1A73E8"/>
               <text x="834" y="47" font-family="monospace" font-size="11" font-weight="700" fill="#FFFFFF">L4 // HA-01 · HA-02 · HA-03</text>
@@ -272,7 +268,7 @@
       </div>
     </section>
 
-    <!-- Engineering Comparison Matrix -->
+    <!-- 04. Engineering Comparison Matrix -->
     <section class="section" id="comparison">
       <div class="container">
         <div class="section-header">
@@ -329,22 +325,104 @@
       </div>
     </section>
 
-    <!-- Featured Projects Roadmap -->
-    <section class="section" id="featured">
+    <!-- 05. Industrial Scenarios -->
+    <section class="section" id="scenarios">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-kicker" data-i18n="featured.kicker">PRODUCT ROADMAP &amp; ASSETS</span>
-            <h2 class="section-title" data-i18n="featured.title">精选项目与产品资产</h2>
-            <p class="section-desc" data-i18n="featured.desc">点击任意项目卡片即可在线查阅自动检索的 Markdown 陈述文档、PDF 使用指南与效果图表。</p>
+            <span class="section-kicker" data-i18n="scen.kicker">INDUSTRIAL DEPLOYMENT SCENARIOS</span>
+            <h2 class="section-title" data-i18n="scen.title">典型工业过程应用场景</h2>
+            <p class="section-desc" data-i18n="scen.desc">针对高滞后、强非线性与频繁负荷切换的连续流程装置，提供可量化、可回退的工程落地路径。</p>
           </div>
-          <a class="btn" href="projects.html" data-i18n="featured.viewAll">查看全部项目 →</a>
         </div>
-        <div class="projects-grid" id="featuredGrid"></div>
+        <div class="scenarios-grid">
+          <article class="scenario-card">
+            <span class="code-badge">SCENARIO 01</span>
+            <h3 data-i18n="scen.c1Title">化工与精细反应釜温控</h3>
+            <p data-i18n="scen.c1Desc">应对放热反应非线性增益漂移与原料批次波动，通过前馈补偿与限幅闭环抑制温度超调。</p>
+            <div class="scenario-metric" data-i18n="scen.c1Metric">FOCUS // NONLINEAR CSTR &amp; OVERSHOOT CLAMP</div>
+          </article>
+          <article class="scenario-card">
+            <span class="code-badge">SCENARIO 02</span>
+            <h3 data-i18n="scen.c2Title">能源热电与蒸汽母管压力协调</h3>
+            <p data-i18n="scen.c2Desc">在多锅炉并行与下游用汽负荷阶跃冲击下，加速压力恢复并降低调节阀高频动作磨损。</p>
+            <div class="scenario-metric" data-i18n="scen.c2Metric">FOCUS // LOAD DISTURBANCE &amp; VALVE TV REDUCTION</div>
+          </article>
+          <article class="scenario-card">
+            <span class="code-badge">SCENARIO 03</span>
+            <h3 data-i18n="scen.c3Title">水处理与连续加药大滞后回路</h3>
+            <p data-i18n="scen.c3Desc">结合 LoopTune 自动辨识纯滞后特征，解决长管道传输延迟导致的加药过量与周期性振荡。</p>
+            <div class="scenario-metric" data-i18n="scen.c3Metric">FOCUS // FOPDT DEAD-TIME &amp; DOSING STABILITY</div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- 06. Full Integrated Product Catalog & Auto-Discovered Technical Assets -->
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="projects.kicker">PRODUCT CATALOG // AUTO-INDEXED</span>
+            <h2 class="section-title" data-i18n="projects.title">项目与产品技术目录</h2>
+            <p class="section-desc" data-i18n="projects.desc">
+              所有产品的陈述文件（.md）、使用指南（.pdf）与效果图表（.png/.jpg）均由仓库 products/ 目录自动检索并实时呈现。
+            </p>
+          </div>
+        </div>
+
+        <div class="catalog-stats" aria-label="Catalog Telemetry">
+          <div class="stat-tile">
+            <span class="stat-tile-label" data-i18n="stats.products">索引产品数</span>
+            <span class="stat-tile-value" id="statProducts">4</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-label" data-i18n="stats.docs">MD 陈述文档</span>
+            <span class="stat-tile-value" id="statDocs">5</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-label" data-i18n="stats.guides">PDF 使用指南</span>
+            <span class="stat-tile-value" id="statGuides">4</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-label" data-i18n="stats.charts">效果图表资产</span>
+            <span class="stat-tile-value" id="statCharts">4</span>
+          </div>
+        </div>
+
+        <div class="filter-toolbar" style="margin-bottom:22px;">
+          <div class="filter-group" role="group" aria-label="Category Filter">
+            <button type="button" class="filter-btn active" data-category="all" data-i18n="projects.filterAll">全部</button>
+            <button type="button" class="filter-btn" data-category="control" data-i18n="projects.filterControl">控制智能体</button>
+            <button type="button" class="filter-btn" data-category="simulation" data-i18n="projects.filterSim">数字仿真</button>
+            <button type="button" class="filter-btn" data-category="edge" data-i18n="projects.filterEdge">边缘通信</button>
+          </div>
+          <div class="search-box">
+            <input
+              type="search"
+              id="projectSearch"
+              class="search-input"
+              data-i18n-placeholder="projects.searchPlaceholder"
+              placeholder="搜索产品代号、名称、标签..."
+              aria-label="Search Projects"
+            />
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+
+        <div class="extension-banner">
+          <p data-i18n="projects.bannerText">
+            维护提示：在 products/&lt;产品目录&gt;/ 放入 .md / .pdf / .png / .jpg 后推送至 GitHub，工作流将自动更新全站目录，详见 MAINTENANCE.md。
+          </p>
+          <a class="btn btn-sm" href="https://github.com/HenAuto/henauto.github.io/blob/main/MAINTENANCE.md" target="_blank" rel="noopener noreferrer" data-i18n="projects.bannerLink">
+            查看仓库维护手册 →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. Contact Section -->
     <section class="section" id="contact">
       <div class="container">
         <div class="section-header">
@@ -380,7 +458,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span data-i18n="footer.rights">© 2026 HenAuto — For Better Process Control</span>
-      <span class="footer-meta" data-i18n="footer.meta">ARCHITECTURE: ZERO-BUILD STATIC + AUTO ASSET CATALOG</span>
+      <span class="footer-meta" data-i18n="footer.meta">ARCHITECTURE: SINGLE-PAGE STATIC + AUTO ASSET CATALOG</span>
     </div>
   </footer>
 

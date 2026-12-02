@@ -1,4 +1,4 @@
-/* Shared UI Utilities: Toast, Email Copy, Mobile Menu */
+/* Shared UI Utilities: Toast, Email Copy, Mobile Menu, Single-Page Scroll-Spy */
 import { t } from './i18n.js';
 
 let toastTimer = null;
@@ -32,6 +32,55 @@ export async function copyEmail(email = 'zhjin73@gmail.com') {
   }
 }
 
+export function initScrollSpy() {
+  const navLinks = Array.from(document.querySelectorAll('.site-nav .nav-link[href^="#"]'));
+  const progressBar = document.getElementById('scrollProgress');
+  if (!navLinks.length) return;
+
+  const sections = navLinks
+    .map((link) => {
+      const id = link.getAttribute('href').slice(1);
+      const section = document.getElementById(id);
+      return section ? { id, link, section } : null;
+    })
+    .filter(Boolean);
+
+  const setActive = (activeId) => {
+    sections.forEach(({ id, link }) => {
+      const isCurrent = id === activeId;
+      link.classList.toggle('active', isCurrent);
+      if (isCurrent) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+
+  const updateOnScroll = () => {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressBar && docHeight > 0) {
+      progressBar.style.width = `${Math.min(100, Math.max(0, (scrollTop / docHeight) * 100))}%`;
+    }
+
+    // Determine active section based on viewport anchor line (header + 120px)
+    const anchorY = scrollTop + 140;
+    let currentId = sections[0].id;
+    for (const item of sections) {
+      if (item.section.offsetTop <= anchorY) {
+        currentId = item.id;
+      }
+    }
+    // Snap to last section when scrolled near bottom
+    if (window.innerHeight + scrollTop >= document.documentElement.scrollHeight - 24) {
+      currentId = sections[sections.length - 1].id;
+    }
+    setActive(currentId);
+  };
+
+  window.addEventListener('scroll', updateOnScroll, { passive: true });
+  window.addEventListener('resize', updateOnScroll, { passive: true });
+  updateOnScroll();
+}
+
 export function initHeaderNavigation() {
   const toggle = document.getElementById('menuToggle');
   const nav = document.getElementById('siteNav');
@@ -49,4 +98,6 @@ export function initHeaderNavigation() {
   if (copyBtn) {
     copyBtn.addEventListener('click', () => copyEmail('zhjin73@gmail.com'));
   }
+
+  initScrollSpy();
 }
