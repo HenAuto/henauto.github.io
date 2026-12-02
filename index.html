@@ -59,11 +59,14 @@
   </header>
 
   <main>
-    <!-- 01. Hero & Live Closed-Loop Simulator -->
+    <!-- CHAPTER 01: Hero & Real-Time Closed-Loop Control Simulator -->
     <section class="hero-section" id="top">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="section-kicker" data-i18n="hero.kicker">INDUSTRIAL PROCESS CONTROL // AI RUNTIME</span>
+          <div class="chapter-badge-row">
+            <span class="chapter-num">01 / 07</span>
+            <span class="section-kicker" style="margin:0;" data-i18n="hero.kicker">INDUSTRIAL PROCESS CONTROL // AI RUNTIME</span>
+          </div>
           <h1 class="hero-title" data-i18n="hero.title">面向工业过程控制的下一代智能控制架构</h1>
           <p class="hero-subtitle" data-i18n="hero.subtitle">
             HenAuto 专注于连续过程工业的闭环控制智能体、回路自动整定与高保真数字仿真，在确定性安全边界内提升控制品质。
@@ -146,17 +149,54 @@
       </div>
     </section>
 
-    <!-- 02. Core Architecture Pillars -->
+    <!-- CHAPTER 02: Industry Problem Statement (Progressive Entry) -->
+    <section class="section" id="problem">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="chapter-badge-row">
+              <span class="chapter-num">02 / 07</span>
+              <span class="section-kicker" style="margin:0;" data-i18n="prob.kicker">WHY PROCESS CONTROL NEEDS AN UPGRADE</span>
+            </div>
+            <h2 class="section-title" data-i18n="prob.title">为什么连续工业过程控制需要新一代架构？</h2>
+            <p class="chapter-lead" data-i18n="prob.desc">在深入产品细节之前，我们先拆解当前工业现场最普遍、也最棘手的三大控制工程瓶颈。</p>
+          </div>
+        </div>
+        <div class="challenge-grid">
+          <article class="challenge-card">
+            <h3 data-i18n="prob.c1Title">01 · 工况漂移与非线性失效</h3>
+            <p data-i18n="prob.c1Desc">传统单回路 PID 参数在调试后长期固定。一旦原料配比波动、催化剂老化或生产负荷大幅切换，过程增益与滞后时间随之改变，回路极易陷入持续振荡或严重迟缓。</p>
+            <div class="challenge-foot" data-i18n="prob.c1Foot">RESULT // 操作员被迫切回「手动」高频值守</div>
+          </article>
+          <article class="challenge-card">
+            <h3 data-i18n="prob.c2Title">02 · 人工整定规模化困难</h3>
+            <p data-i18n="prob.c2Desc">一座现代化流程工厂往往运行数百乃至上千个控制回路。依赖资深自控工程师逐个做阶跃试验、记录曲线并经验试凑，既耗时又难以保障整定一致性与鲁棒裕度。</p>
+            <div class="challenge-foot" data-i18n="prob.c2Foot">RESULT // 大量回路长期处于亚健康运行</div>
+          </article>
+          <article class="challenge-card accent">
+            <h3 data-i18n="prob.c3Title">03 · 先进算法与现场安全的鸿沟</h3>
+            <p data-i18n="prob.c3Desc">经典 MPC 建模昂贵且维护重，而纯黑盒 AI 算法缺乏确定性边界，无法满足工业现场对 SIS/ESD 联锁优先级、输出限幅与故障毫秒级回退的严苛合规要求。</p>
+            <div class="challenge-foot" data-i18n="prob.c3Foot">RESULT // 实验室算法难以安全落地生产装置</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 03: Core Technical Pillars & 4-Layer Deterministic Architecture -->
     <section class="section" id="focus">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-kicker" data-i18n="focus.kicker">CORE ARCHITECTURE</span>
-            <h2 class="section-title" data-i18n="focus.title">核心技术方向</h2>
-            <p class="section-desc" data-i18n="focus.desc">以工程确定性为前提，构建从底层工业总线到上层控制智能体的可验证技术栈。</p>
+            <div class="chapter-badge-row">
+              <span class="chapter-num">03 / 07</span>
+              <span class="section-kicker" style="margin:0;" data-i18n="arch.kicker">SYSTEM TOPOLOGY &amp; SAFETY BOUNDARY</span>
+            </div>
+            <h2 class="section-title" data-i18n="arch.title">四层工业控制拓扑与核心技术支柱</h2>
+            <p class="chapter-lead" data-i18n="arch.desc">严格区分现场确定性安全层与上层智能体决策层，确保任何算法升级均可验证、可限幅、可秒级回退。</p>
           </div>
         </div>
-        <div class="pillars-grid-4">
+
+        <div class="pillars-grid-4" style="margin-bottom:24px;">
           <article class="pillar-card">
             <span class="pillar-index">01 // RUNTIME</span>
             <h3 data-i18n="focus.p1Title">安全包络与闭环智能体</h3>
@@ -177,19 +217,6 @@
             <h3 data-i18n="focus.p4Title">边缘遥测与影子桥接</h3>
             <p data-i18n="focus.p4Desc">支持 OPC UA / Modbus / MQTT 低延迟接入，内置点位白名单、写限速与断网本地环形缓存。</p>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03. System Topology & 3-Stage Field Commissioning -->
-    <section class="section" id="architecture">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-kicker" data-i18n="arch.kicker">SYSTEM TOPOLOGY &amp; SAFETY BOUNDARY</span>
-            <h2 class="section-title" data-i18n="arch.title">四层工业控制拓扑与三阶段投运规范</h2>
-            <p class="section-desc" data-i18n="arch.desc">严格区分现场确定性安全层与上层智能体决策层，确保任何算法升级均可验证、可限幅、可秒级回退。</p>
-          </div>
         </div>
 
         <div class="arch-panel">
@@ -247,38 +274,66 @@
             </svg>
           </div>
 
-          <div class="stages-grid">
-            <div class="stage-card">
-              <span class="code-badge">STAGE 01</span>
+          <div class="timeline-steps">
+            <div class="timeline-step">
+              <div class="timeline-step-head">
+                <span class="code-badge">STAGE 01</span>
+                <span class="timeline-duration">DAY 1 – WEEK 1</span>
+              </div>
               <h4 data-i18n="arch.s1Title">阶段 01 · 只读影子审计</h4>
               <p data-i18n="arch.s1Desc">通过 EdgeBridge IO 只读接入现场 PV/SP/MV，连续记录 72 小时以上策略建议与基准 PID 差异，零写入风险。</p>
+              <ul class="timeline-checklist">
+                <li>确认 OPC UA / Modbus 只读点位清单</li>
+                <li>采集历史趋势与典型负荷扰动基线</li>
+                <li>输出离线对比收益与风险审计报告</li>
+              </ul>
             </div>
-            <div class="stage-card">
-              <span class="code-badge">STAGE 02</span>
+            <div class="timeline-step">
+              <div class="timeline-step-head">
+                <span class="code-badge">STAGE 02</span>
+                <span class="timeline-duration">WEEK 2</span>
+              </div>
               <h4 data-i18n="arch.s2Title">阶段 02 · 数字沙盒回归</h4>
               <p data-i18n="arch.s2Desc">在 PlantSim-Lab 导入现场辨识的 FOPDT/非线性模型，注入极端扰动与传感器噪声验证安全边界。</p>
+              <ul class="timeline-checklist">
+                <li>LoopTune 辨识对象模型与拟合度核验</li>
+                <li>测试传感器断线与执行器饱和降级</li>
+                <li>锁定幅值限幅与最大单步变化率参数</li>
+              </ul>
             </div>
-            <div class="stage-card">
-              <span class="code-badge">STAGE 03</span>
+            <div class="timeline-step">
+              <div class="timeline-step-head">
+                <span class="code-badge">STAGE 03</span>
+                <span class="timeline-duration">WEEK 3+</span>
+              </div>
               <h4 data-i18n="arch.s3Title">阶段 03 · 限幅闭环投运</h4>
               <p data-i18n="arch.s3Desc">启用幅值与变化率硬限幅，配合 PLC 看门狗心跳与无扰切换机制，安全接管高频扰动工况。</p>
+              <ul class="timeline-checklist">
+                <li>中控室操作员一键切换 / 一键回退 PID</li>
+                <li>周期性自动导出 IAE 与阀门磨损统计</li>
+                <li>持续归档 MD / PDF / 图表至资产库</li>
+              </ul>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 04. Engineering Comparison Matrix -->
+    <!-- CHAPTER 04: Engineering Paradigm Comparison & Industrial Scenarios -->
     <section class="section" id="comparison">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-kicker" data-i18n="cmp.kicker">ENGINEERING BENCHMARK MATRIX</span>
-            <h2 class="section-title" data-i18n="cmp.title">控制范式工程对比</h2>
-            <p class="section-desc" data-i18n="cmp.desc">对比传统人工 PID、经典工业 MPC 与 HenAuto 安全增强型控制智能体在关键工程维度上的差异。</p>
+            <div class="chapter-badge-row">
+              <span class="chapter-num">04 / 07</span>
+              <span class="section-kicker" style="margin:0;" data-i18n="cmp.kicker">ENGINEERING BENCHMARK MATRIX</span>
+            </div>
+            <h2 class="section-title" data-i18n="cmp.title">控制范式工程对比与典型工业场景</h2>
+            <p class="chapter-lead" data-i18n="cmp.desc">对比传统人工 PID、经典工业 MPC 与 HenAuto 安全增强型控制智能体在关键工程维度上的差异。</p>
           </div>
         </div>
-        <div class="spec-table-wrap">
+
+        <div class="spec-table-wrap" style="margin-bottom:28px;">
           <table class="spec-table">
             <thead>
               <tr>
@@ -322,19 +377,7 @@
             </tbody>
           </table>
         </div>
-      </div>
-    </section>
 
-    <!-- 05. Industrial Scenarios -->
-    <section class="section" id="scenarios">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-kicker" data-i18n="scen.kicker">INDUSTRIAL DEPLOYMENT SCENARIOS</span>
-            <h2 class="section-title" data-i18n="scen.title">典型工业过程应用场景</h2>
-            <p class="section-desc" data-i18n="scen.desc">针对高滞后、强非线性与频繁负荷切换的连续流程装置，提供可量化、可回退的工程落地路径。</p>
-          </div>
-        </div>
         <div class="scenarios-grid">
           <article class="scenario-card">
             <span class="code-badge">SCENARIO 01</span>
@@ -358,15 +401,18 @@
       </div>
     </section>
 
-    <!-- 06. Full Integrated Product Catalog & Auto-Discovered Technical Assets -->
+    <!-- CHAPTER 05: Progressive Product Matrix (Full Inline Engineering Dossiers + Auto-Discovered MD/PDF/Charts) -->
     <section class="section" id="products">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-kicker" data-i18n="projects.kicker">PRODUCT CATALOG // AUTO-INDEXED</span>
-            <h2 class="section-title" data-i18n="projects.title">项目与产品技术目录</h2>
-            <p class="section-desc" data-i18n="projects.desc">
-              所有产品的陈述文件（.md）、使用指南（.pdf）与效果图表（.png/.jpg）均由仓库 products/ 目录自动检索并实时呈现。
+            <div class="chapter-badge-row">
+              <span class="chapter-num">05 / 07</span>
+              <span class="section-kicker" style="margin:0;" data-i18n="projects.kicker">PRODUCT CATALOG // AUTO-INDEXED</span>
+            </div>
+            <h2 class="section-title" data-i18n="projects.title">全栈产品矩阵逐项深度介绍</h2>
+            <p class="chapter-lead" data-i18n="projects.desc">
+              以下按架构层级逐一展开各核心产品的现场痛点、工程机制、技术参数与实测/仿真图表；所有产品的陈述文档（.md）、使用指南（.pdf）与效果图表（.png/.jpg）均由仓库 products/ 目录自动检索生成。
             </p>
           </div>
         </div>
@@ -390,7 +436,7 @@
           </div>
         </div>
 
-        <div class="filter-toolbar" style="margin-bottom:22px;">
+        <div class="filter-toolbar" style="margin-bottom:24px;">
           <div class="filter-group" role="group" aria-label="Category Filter">
             <button type="button" class="filter-btn active" data-category="all" data-i18n="projects.filterAll">全部</button>
             <button type="button" class="filter-btn" data-category="control" data-i18n="projects.filterControl">控制智能体</button>
@@ -409,7 +455,8 @@
           </div>
         </div>
 
-        <div class="projects-grid" id="projectsGrid"></div>
+        <!-- Auto-rendered Progressive Product Dossiers -->
+        <div class="dossiers-stack" id="projectsGrid"></div>
 
         <div class="extension-banner">
           <p data-i18n="projects.bannerText">
@@ -422,14 +469,54 @@
       </div>
     </section>
 
-    <!-- 07. Contact Section -->
+    <!-- CHAPTER 06: Engineering FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="chapter-badge-row">
+              <span class="chapter-num">06 / 07</span>
+              <span class="section-kicker" style="margin:0;" data-i18n="faq.kicker">ENGINEERING Q&amp;A</span>
+            </div>
+            <h2 class="section-title" data-i18n="faq.title">工程落地常见技术问题</h2>
+            <p class="chapter-lead" data-i18n="faq.desc">关于安全边界、现场协议兼容、数据隐私与持续文档维护的直接解答。</p>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary data-i18n="faq.q1">智能体发生异常或边缘节点断网时，现场装置会失控吗？</summary>
+            <div class="faq-body" data-i18n="faq.a1">
+              不会。HenAuto 将硬件 SIS/ESD 与 PLC 原生联锁置于最高优先级。EdgeBridge IO 维护毫秒级看门狗心跳，一旦超时、传感器坏值或输出触及安全包络边界，系统立即触发无扰动切换（Bumpless Transfer）退回原有基准 PID 回路。
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q2">上线前必须直接接管阀门写权限吗？</summary>
+            <div class="faq-body" data-i18n="faq.a2">
+              不需要。标准投运严格遵循三阶段渐进协议：首先在只读影子模式（Shadow Mode）下运行 72 小时以上，同步记录智能体建议动作与基准 PID 实测曲线，待工程师核验收益与边界后再进入操作指导或限幅闭环。
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q3">后续发布新产品版本时，官网文档、PDF 指南和图表如何更新？</summary>
+            <div class="faq-body" data-i18n="faq.a3">
+              无需修改任何前端代码。只需将新版 Markdown 陈述文件放入 products/&lt;产品目录&gt;/docs/、PDF 使用指南放入 guides/、效果图表（PNG/JPG）放入 charts/ 并提交至 GitHub，内置 GitHub Actions 会自动扫描更新全站索引并重新部署。
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 07: Contact Section -->
     <section class="section" id="contact">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-kicker" data-i18n="contact.kicker">CONTACT &amp; OPEN SOURCE</span>
+            <div class="chapter-badge-row">
+              <span class="chapter-num">07 / 07</span>
+              <span class="section-kicker" style="margin:0;" data-i18n="contact.kicker">CONTACT &amp; OPEN SOURCE</span>
+            </div>
             <h2 class="section-title" data-i18n="contact.title">联系我们</h2>
-            <p class="section-desc" data-i18n="contact.desc">欢迎围绕工业过程控制、智能体算法验证与开源生态开展交流与合作。</p>
+            <p class="chapter-lead" data-i18n="contact.desc">欢迎围绕工业过程控制、智能体算法验证与开源生态开展交流与合作。</p>
           </div>
         </div>
         <div class="contact-grid">

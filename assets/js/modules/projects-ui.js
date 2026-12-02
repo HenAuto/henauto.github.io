@@ -1,4 +1,4 @@
-/* Projects Grid, Filtering, Search & Auto-Discovered Asset Viewer Modal */
+/* Progressive Product Dossiers, Filtering, Search & Auto-Discovered Asset Viewer Modal */
 import { getLang, t, onLanguageChange } from './i18n.js';
 import { loadMarkdownDoc } from './catalog-loader.js';
 import { renderMarkdown } from './markdown.js';
@@ -15,52 +15,127 @@ function loc(field) {
   return (field && (field[lang] || field.zh || field.en)) || '';
 }
 
-function createProjectCard(product) {
-  const assets = product.assets || { docs: [], guides: [], charts: [] };
-  const card = document.createElement('article');
-  card.className = 'project-card';
-  card.setAttribute('tabindex', '0');
-  card.setAttribute('role', 'button');
-  card.dataset.productId = product.id;
+function openLightbox(src, alt) {
+  const lb = document.getElementById('chartLightbox');
+  const img = document.getElementById('lightboxImg');
+  if (!lb || !img) return;
+  img.src = src;
+  img.alt = alt || '';
+  lb.classList.add('open');
+}
 
+function closeLightbox() {
+  const lb = document.getElementById('chartLightbox');
+  if (lb) lb.classList.remove('open');
+}
+
+function createProductDossier(product, index) {
+  const assets = product.assets || { docs: [], guides: [], charts: [] };
   const statusClass = `status-${product.statusType || 'roadmap'}`;
+  const highlights = loc(product.highlights) || [];
+  const specs = Array.isArray(product.specs) ? product.specs : [];
+  const primaryChart = assets.charts[0] || null;
+  const stepCode = String(index + 1).padStart(2, '0');
+
+  const card = document.createElement('article');
+  card.className = 'dossier-card';
+  card.id = `product-${product.slug || product.id}`;
+
   card.innerHTML = `
-    <div class="project-card-top">
-      <span class="code-badge">${product.code || product.id}</span>
-      <span class="status-badge ${statusClass}">${loc(product.status)}</span>
+    <div class="dossier-topbar">
+      <div class="dossier-id-group">
+        <span class="chapter-num">${stepCode}</span>
+        <span class="code-badge">${product.code || product.id}</span>
+        <span class="status-badge ${statusClass}">${loc(product.status)}</span>
+        ${product.layer ? `<span class="dossier-layer">${product.layer}</span>` : ''}
+      </div>
+      <div class="tag-row">
+        ${(product.tags || []).map((tag) => `<span class="tag-chip">${tag}</span>`).join('')}
+      </div>
     </div>
-    <div>
-      <h3 class="project-card-title">${loc(product.name)}</h3>
-      <p class="project-card-tagline">${loc(product.tagline)}</p>
-    </div>
-    <p class="project-card-summary">${loc(product.summary)}</p>
-    <div class="tag-row">
-      ${(product.tags || []).map((tag) => `<span class="tag-chip">${tag}</span>`).join('')}
-    </div>
-    <div class="asset-counts">
-      <span class="asset-pill">MD <strong>${assets.docs.length}</strong></span>
-      <span class="asset-pill">PDF <strong>${assets.guides.length}</strong></span>
-      <span class="asset-pill">IMG <strong>${assets.charts.length}</strong></span>
+
+    <div class="dossier-grid">
+      <div class="dossier-copy">
+        <h3 class="dossier-title">${loc(product.name)}</h3>
+        <p class="dossier-tagline">${loc(product.tagline)}</p>
+
+        ${
+          product.challenge
+            ? `<div class="dossier-block">
+                 <span class="dossier-block-label">${t('dossier.challenge')}</span>
+                 <p>${loc(product.challenge)}</p>
+               </div>`
+            : ''
+        }
+
+        <div class="dossier-block">
+          <span class="dossier-block-label">${t('dossier.mechanism')}</span>
+          <p>${product.mechanism ? loc(product.mechanism) : loc(product.summary)}</p>
+        </div>
+
+        ${
+          Array.isArray(highlights) && highlights.length
+            ? `<div class="dossier-block">
+                 <span class="dossier-block-label">${t('modal.highlights')}</span>
+                 <ul class="dossier-highlights">
+                   ${highlights.map((h) => `<li>${h}</li>`).join('')}
+                 </ul>
+               </div>`
+            : ''
+        }
+
+        ${
+          specs.length
+            ? `<table class="dossier-specs">
+                 <tbody>
+                   ${specs.map((s) => `<tr><th>${loc(s.k)}</th><td>${s.v}</td></tr>`).join('')}
+                 </tbody>
+               </table>`
+            : ''
+        }
+      </div>
+
+      <div class="dossier-visual">
+        ${
+          primaryChart
+            ? `<figure class="dossier-chart-box" style="margin:0;" data-zoom-src="${primaryChart.path}" data-zoom-alt="${primaryChart.title}">
+                 <img src="${primaryChart.path}" alt="${primaryChart.title}" loading="lazy" />
+                 <figcaption class="dossier-chart-meta">
+                   <span>${primaryChart.name}</span>
+                   <span>${t('modal.zoomHint')}</span>
+                 </figcaption>
+               </figure>`
+            : ''
+        }
+
+        <div class="dossier-asset-actions">
+          <button type="button" class="btn btn-primary btn-sm" data-open-tab="docs">
+            ${t('modal.tabDocs')} (${assets.docs.length})
+          </button>
+          <button type="button" class="btn btn-sm" data-open-tab="guides">
+            ${t('modal.tabGuides')} (${assets.guides.length})
+          </button>
+          <button type="button" class="btn btn-sm" data-open-tab="charts">
+            ${t('modal.tabCharts')} (${assets.charts.length})
+          </button>
+          <a class="btn btn-sm" href="${product.repoUrl || 'https://github.com/HenAuto'}" target="_blank" rel="noopener noreferrer">
+            GitHub →
+          </a>
+        </div>
+      </div>
     </div>
   `;
 
-  const open = () => openProjectModal(product);
-  card.addEventListener('click', open);
-  card.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      open();
-    }
-  });
-  return card;
-}
+  const zoomBox = card.querySelector('[data-zoom-src]');
+  if (zoomBox) {
+    zoomBox.addEventListener('click', () => openLightbox(zoomBox.dataset.zoomSrc, zoomBox.dataset.zoomAlt));
+  }
 
-export function renderFeaturedGrid() {
-  const grid = document.getElementById('featuredGrid');
-  if (!grid) return;
-  grid.innerHTML = '';
-  const list = allProducts.filter((p) => p.featured !== false).slice(0, 4);
-  list.forEach((p) => grid.appendChild(createProjectCard(p)));
+  card.querySelectorAll('[data-open-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => openProjectModal(product, btn.dataset.openTab));
+  });
+
+  return card;
 }
 
 export function renderProjectsGrid() {
@@ -79,6 +154,8 @@ export function renderProjectsGrid() {
       loc(p.name),
       loc(p.tagline),
       loc(p.summary),
+      loc(p.challenge),
+      loc(p.mechanism),
       ...(p.tags || [])
     ]
       .join(' ')
@@ -91,7 +168,7 @@ export function renderProjectsGrid() {
     return;
   }
 
-  filtered.forEach((p) => grid.appendChild(createProjectCard(p)));
+  filtered.forEach((p, idx) => grid.appendChild(createProductDossier(p, idx)));
 }
 
 async function renderModalTabContent() {
@@ -205,23 +282,9 @@ async function renderModalTabContent() {
   }
 }
 
-function openLightbox(src, alt) {
-  const lb = document.getElementById('chartLightbox');
-  const img = document.getElementById('lightboxImg');
-  if (!lb || !img) return;
-  img.src = src;
-  img.alt = alt || '';
-  lb.classList.add('open');
-}
-
-function closeLightbox() {
-  const lb = document.getElementById('chartLightbox');
-  if (lb) lb.classList.remove('open');
-}
-
-export function openProjectModal(product) {
+export function openProjectModal(product, initialTab = 'overview') {
   activeProduct = product;
-  activeTab = 'overview';
+  activeTab = initialTab;
 
   const modal = document.getElementById('projectModal');
   if (!modal) return;
@@ -264,7 +327,6 @@ export function closeProjectModal() {
 export function initProjectsUI(products) {
   allProducts = products || [];
 
-  // Populate auto-indexed asset telemetry counters if present (projects.html)
   const statProd = document.getElementById('statProducts');
   const statDocs = document.getElementById('statDocs');
   const statGuides = document.getElementById('statGuides');
@@ -318,11 +380,9 @@ export function initProjectsUI(products) {
   });
 
   onLanguageChange(() => {
-    renderFeaturedGrid();
     renderProjectsGrid();
-    if (activeProduct) openProjectModal(activeProduct);
+    if (activeProduct) openProjectModal(activeProduct, activeTab);
   });
 
-  renderFeaturedGrid();
   renderProjectsGrid();
 }

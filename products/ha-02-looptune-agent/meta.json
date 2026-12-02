@@ -39,5 +39,44 @@
     "FOPDT",
     "Diagnostics"
   ],
-  "repoUrl": "https://github.com/HenAuto"
+  "repoUrl": "https://github.com/HenAuto",
+  "layer": "L4 · IDENTIFICATION & TUNING",
+  "challenge": {
+    "zh": "大型流程工厂通常运行数百至上千个 PID 回路，人工逐个做阶跃试验与参数试凑耗时极长，大量回路长期处于亚健康振荡或迟缓状态。",
+    "en": "Process plants operate hundreds to thousands of PID loops; manual step-testing and trial-and-error tuning leave most loops sluggish or oscillatory."
+  },
+  "mechanism": {
+    "zh": "自动识别历史趋势或安全小幅阶跃段（2%–5% MV），通过非线性最小二乘拟合 FOPDT/SOPDT 过程模型（增益 K、时间常数 τ、纯滞后 θ），并基于 SIMC / Lambda 鲁棒整定律显式约束最大灵敏度峰 Ms ≤ 1.6。",
+    "en": "Detects steady-state & safe small step segments (2%–5% MV), fits FOPDT/SOPDT dynamics (K, τ, θ), and synthesizes SIMC/Lambda PID gains under explicit robustness margin Ms ≤ 1.6."
+  },
+  "specs": [
+    {
+      "k": {
+        "zh": "辨识模型",
+        "en": "Plant Models"
+      },
+      "v": "FOPDT / SOPDT / Integrating"
+    },
+    {
+      "k": {
+        "zh": "整定档位",
+        "en": "Tuning Profiles"
+      },
+      "v": "Conservative / Balanced / Fast Reject"
+    },
+    {
+      "k": {
+        "zh": "鲁棒约束",
+        "en": "Robustness"
+      },
+      "v": "Max Sensitivity Peak Ms ≤ 1.6"
+    },
+    {
+      "k": {
+        "zh": "验证输出",
+        "en": "Verification"
+      },
+      "v": "IAE / Overshoot / Valve TV Report"
+    }
+  ]
 }

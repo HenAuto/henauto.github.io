@@ -39,5 +39,44 @@
     "Safety Envelope",
     "PID"
   ],
-  "repoUrl": "https://github.com/HenAuto"
+  "repoUrl": "https://github.com/HenAuto",
+  "layer": "L4 · RUNTIME ENGINE",
+  "challenge": {
+    "zh": "连续工业装置在原料组分漂移、大幅负荷切换或放热非线性工况下，固定参数 PID 往往响应滞后或反复振荡，迫使操作员切回手动。",
+    "en": "Fixed-gain PID loops struggle under feedstock drift, large load swings, and nonlinear exothermic regimes, forcing manual operator intervention."
+  },
+  "mechanism": {
+    "zh": "以独立安全包络层包裹自适应前馈与动态阻尼策略，实时采集 SP/PV/MV 与扰动特征；所有控制输出强制经过幅值/速率硬限幅与 PLC 看门狗校验，异常毫秒级无扰切回基准 PID。",
+    "en": "Wraps adaptive feedforward and dynamic damping policies inside a deterministic safety envelope. Every MV action passes amplitude/slew-rate clamps and PLC watchdog checks with bumpless PID fallback."
+  },
+  "specs": [
+    {
+      "k": {
+        "zh": "控制周期",
+        "en": "Control Cycle"
+      },
+      "v": "100 ms – 1000 ms (Configurable)"
+    },
+    {
+      "k": {
+        "zh": "运行模式",
+        "en": "Modes"
+      },
+      "v": "Shadow / Advisory / Clamped Closed-Loop"
+    },
+    {
+      "k": {
+        "zh": "安全回退",
+        "en": "Fallback"
+      },
+      "v": "Bumpless Transfer to Baseline PID"
+    },
+    {
+      "k": {
+        "zh": "审计追踪",
+        "en": "Auditability"
+      },
+      "v": "Per-Cycle Telemetry Replay Log"
+    }
+  ]
 }

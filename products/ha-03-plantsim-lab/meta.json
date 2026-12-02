@@ -39,5 +39,44 @@
     "CSTR",
     "MIMO"
   ],
-  "repoUrl": "https://github.com/HenAuto"
+  "repoUrl": "https://github.com/HenAuto",
+  "layer": "L4 · DIGITAL SANDBOX",
+  "challenge": {
+    "zh": "新控制算法缺乏统一、可复现的工业对象基准测试环境，现场直接试错成本高、安全风险不可控，且不同算法间难以公平量化对比。",
+    "en": "New control algorithms lack reproducible industrial benchmarks; direct field trial carries unacceptable safety risks and prevents fair apples-to-apples evaluation."
+  },
+  "mechanism": {
+    "zh": "内置一阶惯性、大纯滞后 FOPDT、非线性连续搅拌反应釜（CSTR）及 2×2 强耦合 MIMO 精馏塔对象，精确注入测量噪声、负载阶跃与执行器饱和死区，统一输出 IAE/ISE/超调量/阀门总变差指标。",
+    "en": "Provides reproducible First-Order, Dead-Time FOPDT, Nonlinear CSTR, and Coupled 2x2 MIMO benchmarks with sensor noise, load steps, actuator saturation, and standardized IAE/TV scoring."
+  },
+  "specs": [
+    {
+      "k": {
+        "zh": "标准场景",
+        "en": "Benchmarks"
+      },
+      "v": "BM-01 Lag · BM-02 FOPDT · BM-03 CSTR · BM-04 MIMO"
+    },
+    {
+      "k": {
+        "zh": "非理想建模",
+        "en": "Imperfections"
+      },
+      "v": "Dead-Time, Valve Stiction, White/Drift Noise"
+    },
+    {
+      "k": {
+        "zh": "评测指标",
+        "en": "Metrics"
+      },
+      "v": "IAE, ISE, Overshoot %, Settling Time, TV"
+    },
+    {
+      "k": {
+        "zh": "资产导出",
+        "en": "Export"
+      },
+      "v": "High-DPI PNG/CSV directly to products/"
+    }
+  ]
 }
